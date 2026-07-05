@@ -690,6 +690,23 @@ footer {
 footer p {
     opacity: 0.9;
 }
+footer .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+footer .footer-inner p {
+    margin: 0;
+}
+
+footer .social-links {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
 
 /* Page Container (used in SPA variant) */
 .page {
