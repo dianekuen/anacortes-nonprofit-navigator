@@ -1,254 +1,429 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="en" class="no-js">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:image" content="https://dianekuen.github.io/anacortes-nonprofit-navigator/cover_facebook.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <title>Anacortes Nonprofit Navigator</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Favicons -->
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <!-- Legacy fallback -->
-    <link rel="shortcut icon" href="favicon.ico">
-    <!--MS Clarity : Site analytics -->
-    <script type="text/javascript">
-        (function (c, l, a, r, i, t, y) {
-            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
-            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-        })(window, document, "clarity", "script", "wxduf5h9xz");
-    </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anacortes Nonprofit Navigator | Tech, data and operations help for nonprofits</title>
+<meta name="description" content="Hands-on help with systems, security, donor data and websites for small nonprofits in Anacortes and across Skagit County. Free 90-minute assessment.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anacortes Nonprofit Navigator | Tech, data and operations help for nonprofits">
+<meta property="og:description" content="Hands-on help with systems, security, donor data and websites for small nonprofits in Anacortes and across Skagit County. Free 90-minute assessment.">
+<meta property="og:image" content="assets/logo/og-image.png">
+<meta name="theme-color" content="#1C365C">
+<link rel="icon" href="assets/logo/favicon.ico" sizes="any">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Caveat:wght@600&amp;family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<!-- Microsoft Clarity: visit analytics -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "wxduf5h9xz");
+</script>
 </head>
-
 <body>
-    <!-- Header -->
-    <header>
-        <div class="container">
-            <div class="header-content">
-                <a href="index.html" class="logo">
-                    <div class="logo-mark">
-                        <div class="logo-shape shape1"></div>
-                        <div class="logo-shape shape2"></div>
-                        <div class="logo-shape shape3"></div>
-                    </div>
-                    <div class="logo-text">
-                        <h1>Anacortes Nonprofit Navigator</h1>
-                        <p class="tagline">Practical systems for mission-driven organizations</p>
-                    </div>
-                </a>
-                <nav>
-                    <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
-                    <ul id="nav-menu">
-                        <li><a href="index.html" class="nav-link active">Home</a></li>
-                        <!-- <li><a href="services.html" class="nav-link">Services</a></li>-->
-                        <li><a href="about.html" class="nav-link">Meet Diane</a></li>
-                        <li><a href="http://thewaypoint.beehiiv.com/" class="nav-link">The Waypoint</a></li>
-                        <li><a href="https://calendar.app.google/pLgEQzZCpTb8WZA29" class="nav-link">Book
-                                Appointment</a></li>
-                    </ul>
-                </nav>
+<a class="skip" href="#main">Skip to content</a>
+<div class="announce noprint">Free 90-minute operations assessment for nonprofits. <a href="https://calendar.app.google/pLgEQzZCpTb8WZA29">Book yours</a></div>
+<header class="site-header noprint">
+  <svg class="header-scene" viewBox="0 0 1440 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <g fill="#FFFFFF" opacity=".9"><ellipse cx="640" cy="52" rx="58" ry="16"/><ellipse cx="676" cy="40" rx="34" ry="18"/><ellipse cx="1060" cy="34" rx="46" ry="12"/><ellipse cx="1088" cy="25" rx="26" ry="13"/><ellipse cx="190" cy="34" rx="40" ry="10"/></g>
+    <path d="M0,170 L120,128 L210,150 L330,104 L450,152 L560,124 L700,160 L820,118 L960,156 L1090,112 L1230,150 L1350,126 L1440,146 L1440,190 L0,190 Z" fill="#B9D0DB" opacity=".55"/>
+    <path d="M520,92 C600,40 700,30 770,64 C810,84 802,112 780,108 C756,104 764,76 796,70 C880,54 980,92 1090,66 C1160,50 1210,46 1262,56" fill="none" stroke="#C65A52" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round"/>
+    <circle cx="1284" cy="58" r="12" fill="#F0AE00"/>
+    <path d="M890,42 q8,-8 16,0 q8,-8 16,0 M930,58 q6,-6 12,0 q6,-6 12,0" fill="none" stroke="#1C365C" stroke-width="2.2" stroke-linecap="round"/>
+  </svg>
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><img src="assets/logo/logo-wordmark.svg" alt="Anacortes Nonprofit Navigator, home" width="296" height="46"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="services.html">Services</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="about.html">About</a>
+      <a href="resources.html">Resources</a>
+      <a class="btn btn-primary" href="https://calendar.app.google/pLgEQzZCpTb8WZA29">Book a free assessment</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
 
-            </div>
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <svg class="path-art" viewBox="0 0 400 110" aria-hidden="true"><path d="M6,86 C60,46 118,16 168,32 C200,42 210,76 188,90 C164,104 138,86 148,64 C158,42 198,36 236,56 C278,78 318,94 358,66" fill="none" stroke="#C65A52" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round"/><circle cx="380" cy="56" r="11" fill="#F0AE00"/></svg>
+      <span class="eyebrow">Operations help for small nonprofits</span>
+      <h1>Let's get your list handled.</h1>
+      <p class="lead">When your mission is big and your team is small, the admin piles up. I'm Diane. I help nonprofits get their tech, data and websites working, then make sure they keep working.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://calendar.app.google/pLgEQzZCpTb8WZA29">Book a free assessment</a>
+        <a class="link-arrow" href="services.html">See how I help</a>
+      </div>
+    </div>
+
+    <div class="notepad" aria-labelledby="todo-title">
+      <h2 id="todo-title">Sound familiar?</h2>
+      <label class="todo"><input type="checkbox"><span>Find out who has the admin password (again)</span></label>
+      <label class="todo"><input type="checkbox"><span>Get donor records everyone trusts</span></label>
+      <label class="todo"><input type="checkbox"><span>Update the website before the event</span></label>
+      <label class="todo"><input type="checkbox"><span>Show the board where the money went</span></label>
+      <label class="todo"><input type="checkbox"><span>Hand off the job before a volunteer moves on</span></label>
+      <p class="hand" id="nudge" aria-live="polite">go on, check one off</p>
+      <svg class="seal" id="seal" hidden viewBox="0 0 200 200" role="img" aria-label="Handled">
+        <defs><path id="sealArc" d="M30,100 A70,70 0 1,1 170,100 A70,70 0 1,1 30,100"/></defs>
+        <circle cx="100" cy="100" r="94" fill="rgba(255,255,255,.95)" stroke="#C65A52" stroke-width="4"/>
+        <circle cx="100" cy="100" r="58" fill="none" stroke="#C65A52" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <text font-family="Source Serif 4, serif" font-weight="700" font-size="14" letter-spacing="3.4" fill="#1C365C"><textPath href="#sealArc">ANACORTES NONPROFIT NAVIGATOR · </textPath></text>
+        <text x="100" y="108" text-anchor="middle" font-family="Source Serif 4, serif" font-weight="700" font-size="26" fill="#B24A43">Handled</text>
+        <circle cx="100" cy="130" r="6" fill="#F0AE00"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="trust" style="margin-top:clamp(48px,6vw,72px)">
+      <div class="trust-item"><svg viewBox="0 0 32 32" fill="none" stroke="#B24A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="16" r="6"/><path d="M17,16 H29 M25,16 v5 M29,16 v4"/></svg><span><strong>You own everything</strong>Accounts, files and logins stay in your organization's name.</span></div>
+      <div class="trust-item"><svg viewBox="0 0 32 32" fill="none" stroke="#B24A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="20" height="24" rx="3"/><path d="M11,12 H21 M11,17 H21 M11,22 H16"/></svg><span><strong>Fixed fees, in writing</strong>Scope and price agreed before work starts. No surprise invoices.</span></div>
+      <div class="trust-item"><svg viewBox="0 0 32 32" fill="none" stroke="#B24A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4,7 C9,5 13,6 16,9 C19,6 23,5 28,7 V26 C23,24 19,25 16,28 C13,25 9,24 4,26 Z"/><path d="M16,9 V28"/></svg><span><strong>A real handoff</strong>Training and plain-language how-tos with every project.</span></div>
+      <div class="trust-item"><svg viewBox="0 0 32 32" fill="none" stroke="#B24A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16,29 C16,29 6,19 6,12 a10,10 0 0,1 20,0 C26,19 16,29 16,29 Z"/><circle cx="16" cy="12" r="3.5"/></svg><span><strong>Close to home</strong>Based in Anacortes, and happy to meet in person around Skagit County.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">What I see again and again</span>
+      <h2>Good organizations, stretched systems</h2>
+      <p class="lead">Founder-led or grown from the grassroots, small staff or all volunteers, the same patterns show up. Budgets are tight, people are stretched, and the systems never quite catch up.</p>
+    </div>
+    <p class="swipe-hint" aria-hidden="true">swipe for more &rarr;</p>
+    <div class="talks swipe">
+      <figure class="talk" style="--b:var(--sky)">
+        <blockquote class="bubble">&ldquo;Only our treasurer knows how that works.&rdquo;</blockquote>
+        <figcaption><h3>Everyone holds a piece. No one holds the whole.</h3><p>Each person knows their own corner well, but few can see how it all fits. Tools get added one at a time over the years, and handoffs depend on people instead of systems.</p></figcaption>
+      </figure>
+      <figure class="talk" style="--b:var(--peach)">
+        <blockquote class="bubble">&ldquo;What's the password again? Check the sticky note.&rdquo;</blockquote>
+        <figcaption><h3>One password, passed around.</h3><p>Logins get shared by text or sticky note, or tied to a founder's personal email. When someone moves on, access can leave with them. Some organizations get locked out of their own accounts.</p></figcaption>
+      </figure>
+      <figure class="talk" style="--b:var(--butter)">
+        <blockquote class="bubble">&ldquo;Which version is the final one?&rdquo;</blockquote>
+        <figcaption><h3>Work lives in personal inboxes and laptops.</h3><p>Without a shared system, staff and volunteers use their own email and their own drives. Files get emailed back and forth, no one is sure which version is current, and often nothing is backed up.</p></figcaption>
+      </figure>
+      <figure class="talk" style="--b:var(--sage)">
+        <blockquote class="bubble">&ldquo;I can pull last year's numbers. Give me a few days.&rdquo;</blockquote>
+        <figcaption><h3>Hours go to chasing information.</h3><p>Donations come in through one tool, sign-ups through another, and the donor list lives in a third. Duplicates creep in, no one quite trusts the numbers, and staff time goes to copying, matching and tracking things down.</p></figcaption>
+      </figure>
+      <figure class="talk" style="--b:var(--lavender)">
+        <blockquote class="bubble">&ldquo;Our attendance spreadsheet has fourteen tabs.&rdquo;</blockquote>
+        <figcaption><h3>The program spreadsheet has hit its limit.</h3><p>Attendance, clients and outcomes started in a spreadsheet. Now you need a real system, but there are hundreds to choose from, the demos are full of tech talk, and every vendor promises the world.</p></figcaption>
+      </figure>
+      <figure class="talk" style="--b:var(--coral-50)">
+        <blockquote class="bubble">&ldquo;How do we get our next event on the website?&rdquo;</blockquote>
+        <figcaption><h3>The website grew one page at a time.</h3><p>Every new program and event added a page. Now updates wait on the one person who knows how, and donate buttons on different pages point to different places that nobody remembers to update.</p></figcaption>
+      </figure>
+    </div>
+    <div class="reassure"><svg viewBox="0 0 32 32" fill="none" stroke="#7A5600" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="6" fill="#F0AE00" stroke="none"/><path d="M16,3 v4 M16,25 v4 M3,16 h4 M25,16 h4 M6.8,6.8 l2.8,2.8 M22.4,22.4 l2.8,2.8 M6.8,25.2 l2.8,-2.8 M22.4,9.6 l2.8,-2.8"/></svg><p><strong>None of this means your team is doing it wrong.</strong> It usually means you've grown. These problems are common, and they are very fixable with a few proven practices.</p></div>
+    <div class="way-through" aria-hidden="true">
+      <svg class="path-art path-art--center" viewBox="0 0 400 110"><path d="M6,86 C60,46 118,16 168,32 C200,42 210,76 188,90 C164,104 138,86 148,64 C158,42 198,36 236,56 C278,78 318,94 358,66" fill="none" stroke="#C65A52" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round"/><circle cx="380" cy="56" r="11" fill="#F0AE00"/></svg>
+      <p class="hand">there's a way through</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="split-head">
+      <div>
+        <span class="eyebrow">How I help</span>
+        <h2>Practical fixes your team can keep running</h2>
+      </div>
+      <p class="muted">Most projects start with a clear look at what's in the way, then fix the parts that matter most first. Along the way, I make sure you're getting the nonprofit discounts you qualify for.</p>
+    </div>
+    <div class="index-cards">
+      <a class="index-card" href="services.html#assess" style="--r:-1.2deg">
+        <span class="ic-top"><svg viewBox="0 0 80 80" fill="none" stroke="#1C365C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="14" width="44" height="56" rx="5" fill="#fff"/><rect x="30" y="9" width="20" height="10" rx="3" fill="#F0AE00"/><path d="M27,34 l4,4 l7,-8" stroke="#C65A52"/><path d="M43,35 h11"/><path d="M27,50 l4,4 l7,-8" stroke="#C65A52"/><path d="M43,51 h11"/></svg><h3>Operations deep dive</h3></span>
+        <p>Find what's slowing you down and the best-practice fix, in a written roadmap your board can act on.</p>
+        <span class="ic-more">learn more</span>
+      </a>
+      <a class="index-card" href="services.html#software" style="--r:0.8deg">
+        <span class="ic-top"><svg viewBox="0 0 80 80" fill="none" stroke="#1C365C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="16" width="34" height="26" rx="4" fill="#fff"/><rect x="18" y="34" width="34" height="26" rx="4" fill="#fff"/><circle cx="54" cy="46" r="11" fill="#E4EEF2"/><path d="M62,54 L70,62" stroke="#C65A52" stroke-width="5"/><path d="M49,46 l4,4 l6,-7" stroke="#C65A52"/></svg><h3>Choosing software</h3></span>
+        <p>An independent, plain-language comparison so you pick the system that fits your programs, size and budget.</p>
+        <span class="ic-more">learn more</span>
+      </a>
+      <a class="index-card" href="services.html#systems" style="--r:-0.6deg">
+        <span class="ic-top"><svg viewBox="0 0 80 80" fill="none" stroke="#1C365C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="22" y="36" width="36" height="28" rx="5" fill="#fff"/><path d="M29,36 V28 C29,16 51,16 51,28 V36"/><circle cx="40" cy="49" r="3.5" fill="#C65A52" stroke="#C65A52"/><path d="M40,52 v5" stroke="#C65A52"/></svg><h3>Systems and security</h3></span>
+        <p>Email, files and passwords that belong to your organization and survive any change in staff.</p>
+        <span class="ic-more">learn more</span>
+      </a>
+      <a class="index-card" href="services.html#data" style="--r:1.1deg">
+        <span class="ic-top"><svg viewBox="0 0 80 80" fill="none" stroke="#1C365C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14,64 H66"/><rect x="20" y="42" width="9" height="22" fill="#5B8CA3"/><rect x="35" y="30" width="9" height="34" fill="#C65A52"/><rect x="50" y="18" width="9" height="46" fill="#1C365C"/></svg><h3>Data and reporting</h3></span>
+        <p>Donor records you can trust, tools that feed them correctly, and reports that show your impact.</p>
+        <span class="ic-more">learn more</span>
+      </a>
+      <a class="index-card" href="services.html#fundraising" style="--r:-0.9deg">
+        <span class="ic-top"><svg viewBox="0 0 80 80" fill="none" stroke="#1C365C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12,28 H68 V36 a6,6 0 0,0 0,12 V56 H12 V48 a6,6 0 0,0 0,-12 Z" fill="#fff"/><path d="M50,28 V56" stroke-dasharray="4 4"/><path d="M30,46 C22,40 22,33 27,32 C30,31 31,33 31,34 C31,33 32,31 35,32 C40,33 40,40 31,46 Z" fill="#C65A52" stroke="#C65A52" stroke-width="2"/></svg><h3>Fundraising operations</h3></span>
+        <p>The back office behind events, appeals and campaigns: tickets, check-in, gift records and thank-yous, handled.</p>
+        <span class="ic-more">learn more</span>
+      </a>
+      <a class="index-card" href="services.html#web" style="--r:0.6deg">
+        <span class="ic-top"><svg viewBox="0 0 80 80" fill="none" stroke="#1C365C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="18" width="56" height="44" rx="5" fill="#fff"/><path d="M12,29 H68"/><circle cx="19" cy="23.5" r="1.6" fill="#C65A52" stroke="none"/><circle cx="25" cy="23.5" r="1.6" fill="#F0AE00" stroke="none"/><path d="M22,40 H46 M22,48 H56"/><rect x="48" y="36" width="12" height="7" rx="3.5" fill="#C65A52" stroke="#C65A52"/></svg><h3>Websites and outreach</h3></span>
+        <p>A site your team can update on its own, with clear ways to give, join and stay in touch.</p>
+        <span class="ic-more">learn more</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--navy">
+  <div class="container">
+    <div class="split-head">
+      <div>
+        <span class="eyebrow">Recent work</span>
+        <h2 style="color:#fff">What changed for the people doing the work</h2>
+      </div>
+    </div>
+    <p class="swipe-hint" aria-hidden="true">swipe for more &rarr;</p>
+    <div class="grid grid-3 swipe" style="color:var(--ink)">
+      <article class="result">
+        <a class="sector" href="services.html#systems">Systems and security</a>
+        <h3>Back in charge of their own accounts</h3>
+        <p class="muted">The organization had lost admin access to its own email and file account. I worked through the recovery process with the provider and moved staff email into one place the organization controls.</p>
+        <p class="outcome"><strong>Result:</strong> Email, files and admin access back in the organization's name, on a free nonprofit plan.</p>
+      </article>
+      <article class="result">
+        <a class="sector" href="services.html#data">Systems, data and websites</a>
+        <h3>From personal logins to an organization-owned toolkit</h3>
+        <p class="muted">A shared password vault, role-based email, a shared drive, a redesigned website and a written guide for running it all.</p>
+        <p class="outcome"><strong>Result:</strong> The team owns its accounts, updates its own site, and has kept coming back for the next project.</p>
+      </article>
+      <article class="result">
+        <a class="sector" href="services.html#software">Choosing software</a>
+        <h3>A clear answer before a big software decision</h3>
+        <p class="muted">I compared options across several software categories, with live vendor demos, against what staff actually needed day to day.</p>
+        <p class="outcome"><strong>Result:</strong> The board could decide with confidence before spending a dollar, and avoided a costly poor fit.</p>
+      </article>
+    </div>
+    <div class="btn-row"><a class="btn btn-outline" href="services.html">See more examples by service</a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="split-head">
+      <div>
+        <span class="eyebrow">How it works</span>
+        <h2>Small steps, fixed fees</h2>
+      </div>
+      <p class="muted">Every project is a fixed fee based on scope, agreed in writing before we start. You decide how far to go.</p>
+    </div>
+    <div class="hiw">
+      <div class="hiw-free">
+        <span class="hiw-tag">no strings</span>
+        <span class="hand">start here</span>
+        <h3 class="hiw-title">Free assessment</h3>
+        <p>A 90-minute conversation about where you are, what's in the way and what would help most. You leave with clear next steps, whether or not we work together.</p>
+        <p class="hiw-amount">Free<small>90 minutes, no obligation</small></p>
+        <a class="btn btn-primary" href="https://calendar.app.google/pLgEQzZCpTb8WZA29">Book yours</a>
+      </div>
+      <div class="hiw-phases">
+        <p class="hand">then, if it's a fit</p>
+        <ol class="phases">
+          <li style="--c:var(--steel);--t:var(--steel-50)"><span class="phase-dot" aria-hidden="true"></span>
+            <div class="phase-card"><span class="hand">phase 1</span><h3>Discover</h3><p>A deeper look at your tools and how work actually gets done, with written findings and a roadmap.</p><p class="phase-amount">$1,000 to $2,000<small>Usually 1 to 3 weeks</small></p></div></li>
+          <li style="--c:var(--coral);--t:var(--coral-50)"><span class="phase-dot" aria-hidden="true"></span>
+            <div class="phase-card"><span class="hand">phase 2</span><h3>Build</h3><p>We put the plan in place together, and your team learns the system as we go.</p><p class="phase-amount">About $3,000 a month<small>Fixed fee. Length set by scope.</small></p></div></li>
+          <li style="--c:var(--gold);--t:var(--gold-50)"><span class="phase-dot" aria-hidden="true"></span>
+            <div class="phase-card"><span class="hand">phase 3, optional</span><h3>Keep it running</h3><p>A few hours a month of help when there's no one in-house to hand it to: new people set up, old access removed, the website kept current.</p><p class="phase-amount">From $500 a month<small>Up to 5 hours of support. More hours if you need them.</small></p></div></li>
+        </ol>
+      </div>
+    </div>
+    <div class="skip-row">
+      <div class="skip-part">
+      <svg class="skip-art" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#E4EEF2"/><path d="M30,64 H74 L70,92 H34 Z" fill="#5B8CA3" stroke="#1C365C" stroke-width="3" stroke-linejoin="round"/><path d="M74,70 L96,52" stroke="#1C365C" stroke-width="4" stroke-linecap="round"/><path d="M34,64 C34,52 46,46 52,46 C58,46 70,52 70,64" fill="none" stroke="#1C365C" stroke-width="3"/><path d="M98,58 l3,8 M104,54 l5,6 M100,48 l7,2" stroke="#5B8CA3" stroke-width="3" stroke-linecap="round"/><path d="M52,40 C50,30 58,26 62,30 C64,22 74,24 72,34" fill="#C65A52"/></svg>
+      <div>
+        <span class="hand">the part most consultants skip</span>
+        <h3 class="skip-title">Your system shouldn't fall apart when the project ends.</h3>
+        <p>I always train your people and leave written how-tos. But small teams don't always have the time or the hands to take it over. Phase 3 is your part-time operations person. A few hours a month can cover setting up new people and removing access when someone leaves, a monthly report for your board, keeping your website current, or fixing small things before they turn into big ones.</p>
+      </div>
+    </div>
+      <div class="budget-blob">
+        <h3>Tight budget?</h3>
+        <p>I take on pro bono work for organizations that need it, and I can help you fit a project into a capacity-building grant.</p>
+        <a class="link-arrow" href="mailto:dianekuen@gmail.com">Ask me about it</a>
+      </div>
+    </div>
+    <p class="section-more"><a class="btn btn-outline" href="pricing.html">See pricing details and FAQ</a></p>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="tool-row">
+      <div class="paper-stack" aria-hidden="true">
+        <div class="paper paper--back"></div>
+        <div class="paper paper--front">
+          <span class="line line--title"></span><span class="line"></span><span class="line line--short"></span>
+          <span class="bars"><i style="height:40%;background:var(--steel)"></i><i style="height:65%;background:var(--coral)"></i><i style="height:90%;background:var(--navy)"></i><i style="height:55%;background:var(--gold)"></i></span>
+          <span class="line"></span><span class="line line--short"></span>
         </div>
-    </header>
+        <span class="clip"></span>
+      </div>
+      <div class="tool-copy">
+        <span class="eyebrow">For your next board meeting</span>
+        <h2>Making the case to your board</h2>
+        <p class="lead">A one-page summary of the risks, costs and return of stronger operations, ready to forward or print. Let it do the convincing for you.</p>
+        <div class="btn-row"><a class="btn btn-navy" href="board.html">Read the one-pager</a></div>
+      </div>
+    </div>
+    <div class="tool-row tool-row--reverse">
+      <div class="tool-copy">
+        <span class="eyebrow">Two minutes, ten questions</span>
+        <h2>Take the operations health check</h2>
+        <p class="lead">Quick questions about your accounts, data, files and website. Get a simple score and your top two next steps. Nothing is saved or sent.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="health-check.html">Start the health check</a></div>
+      </div>
+      <svg class="gauge-art" viewBox="0 0 320 200" aria-hidden="true">
+        <path d="M40,170 A120,120 0 0,1 92,71" fill="none" stroke="#C65A52" stroke-width="28"/>
+        <path d="M96,68 A120,120 0 0,1 224,68" fill="none" stroke="#F0AE00" stroke-width="28"/>
+        <path d="M228,71 A120,120 0 0,1 280,170" fill="none" stroke="#5B8CA3" stroke-width="28"/>
+        <path d="M160,170 L228,104" stroke="#1C365C" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="160" cy="170" r="14" fill="#1C365C"/>
+        <text x="160" y="28" text-anchor="middle" font-family="Caveat, cursive" font-weight="600" font-size="28" fill="#1C365C">how are you doing?</text>
+      </svg>
+    </div>
+  </div>
+</section>
 
-    <!-- HOME PAGE -->
-    <div id="home-page" class="page active">
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="container">
-                <h2>Helping Nonprofits Find Operational Clarity<br>With Systems and Tools</h2>
-                <p>When your mission is big but your team is small, every minute counts.
-                    I'm Diane, and I help nonprofits work smarter
-                    with the right technology, processes, and systems—so you can spend more time on your mission.</p>
-                <a href="https://calendar.app.google/pLgEQzZCpTb8WZA29" class="cta-button" target="_blank"
-                    rel="noopener noreferrer">Schedule a Free Operational
-                    Assessment</a>
-            </div>
-        </section>
+<section class="section">
+  <div class="container split">
+    <figure class="photo" style="margin:0 auto">
+      <img src="assets/diane.jpg" alt="Diane Peterson smiling outdoors by the water" width="836" height="900">
+      <figcaption>hi, I'm Diane!</figcaption>
+    </figure>
+    <div>
+      <span class="eyebrow">A partner, not just a consultant</span>
+      <h2>I listen first, then fix what matters most</h2>
+      <p class="lead" style="margin-top:18px">I started out building systems for large companies with a computer science degree from Columbia University. Since then I've earned an MBA, run operations for a busy local nonprofit dance school, and worked in foundation operations, seeing nonprofit work from the funder's side.</p>
+      <p style="margin-top:14px">Now I bring all of it to the organizations that hold our communities together. I listen first, use plain language, and pick the tool your team will actually use.</p>
+      <div class="values">
+        <span><i style="background:var(--navy)"></i>Service</span>
+        <span><i style="background:var(--coral)"></i>Clarity</span>
+        <span><i style="background:var(--steel)"></i>Sustainability</span>
+      </div>
+      <div class="btn-row"><a class="link-arrow" href="about.html">Read my story</a></div>
+    </div>
+  </div>
+</section>
 
-        <!-- The Waypoint Newsletter Launch Banner -->
-        <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js"
-            data-beehiiv-form="f5219203-7ea6-4286-80da-9b533c47767a"></script>
-        <section class="waypoint-launch">
-            <div class="container">
-                <div class="launch-content">
-                    <h2>Excited to Launch The Waypoint!</h2>
-                    <p class="launch-tagline">
-                        A Free Newsletter with Resources & Insights for Nonprofit Leaders
-                    </p>
-                    <h2><a href="https://thewaypoint.beehiiv.com" target="_blank" rel="noopener noreferrer">
-                            <img src="waypointlogo-name.png" alt="The Waypoint Logo" width="300">
-                        </a></h2>
-                    <p class="launch-subtext">Visit <a href="https://thewaypoint.beehiiv.com" target="_blank"
-                            rel="noopener noreferrer">The Waypoint</a> to Subscribe</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Services Section -->
-        <section class="services">
-            <div class="container">
-                <h2 class="section-title">Services</h2>
-                <p class="section-philosophy">Practical systems. Sustainable handoff. Community-centered.</p>
-                <div class="services-grid">
-                    <!-- Service 1 -->
-                    <div class="service-card">
-                        <h3>Operational Systems & Infrastructure</h3>
-                        <p class="service-tagline">Build a solid foundation for your team</p>
-                        <p class="service-description">Establish the core systems and processes that help your team work
-                            efficiently and securely.</p>
-                        <ul class="service-features">
-                            <li>Assessment and strategic planning</li>
-                            <li>Core technology setup (email, files, collaboration tools)</li>
-                            <li>Security and access management</li>
-                            <li>Process documentation and workflows</li>
-                            <li>Staff onboarding and knowledge transfer</li>
-                        </ul>
-                    </div>
-
-                    <!-- Service 2 -->
-                    <div class="service-card">
-                        <h3>Donor & Financial Management</h3>
-                        <p class="service-tagline">Get your data working for you</p>
-                        <p class="service-description">Build systems that make donor tracking, financial reporting, and
-                            decision-making clearer and easier.</p>
-                        <ul class="service-features">
-                            <li>CRM selection, setup, and cleanup</li>
-                            <li>Database management and reporting</li>
-                            <li>Financial reporting systems and templates</li>
-                            <li>Integration between fundraising and finance data</li>
-                            <li>Board and funder reporting</li>
-                        </ul>
-                    </div>
-
-                    <!-- Service 3 -->
-                    <div class="service-card">
-                        <h3>Strategic Support & Projects</h3>
-                        <p class="service-tagline">Flexible help for what comes next</p>
-                        <p class="service-description">From one-time projects to ongoing support, get expert help
-                            tailored to your organization's evolving needs.</p>
-                        <ul class="service-features">
-                            <li>One-time project support (events, campaigns, appeals)</li>
-                            <li>Ongoing operational advisory</li>
-                            <li>System optimization and refinements</li>
-                            <li>Custom implementations based on your needs</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- How It Works -->
-        <section class="how-it-works">
-            <div class="container">
-                <h2 class="section-title">How It Works</h2>
-                <div class="steps">
-                    <div class="step">
-                        <div class="step-number">1</div>
-                        <h3>Free Operational Assessment</h3>
-                        <p>We'll review your current systems and identify what's working and what's not.</p>
-                    </div>
-                    <div class="step">
-                        <div class="step-number">2</div>
-                        <h3>Customized Plan</h3>
-                        <p>I'll create a prioritized roadmap based on your needs, budget, and capacity.</p>
-                    </div>
-                    <div class="step">
-                        <div class="step-number">3</div>
-                        <h3>Implementation & Support</h3>
-                        <p>We'll work together to implement solutions and I'll support you along the way.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- About Section -->
-        <section class="about">
-            <div class="container">
-                <h2 class="section-title">Why Work With Me?</h2>
-                <p class="section-philosophy">A Technical Foundation with a Community Heart</p>
-                <div class="contact-bio">
-                    <img class="contact-bio-photo" src="DianePeterson.jpg" alt="Diane Peterson">
-                    <div class="contact-bio-text">
-                        <p>I'm Diane Peterson and I believe that the organizations making the most difference in our
-                            community deserve the highest quality support. With a background in Computer Science and
-                            business, I bridge the gap between complex technology and practical operations. </p>
-                        <p>After years of volunteering and working for local nonprofits,
-                            I’ve seen firsthand the real operational challenges mission-focused leaders face every day.
-                            I know what it's like to inherit a patchwork of systems that barely talk to each other. I
-                            understand tight budgets and being asked to do more with less. I also know how much easier
-                            your work becomes when you have the right infrastructure in place.</p>
-                        <p>My focus is helping nonprofits in our community build sustainable operations so you can spend
-                            more time on your mission and less time fighting with technology.</p>
-                        <p><a href="about.html" class="learn-more-link">Learn More About Diane</a></p>
-                    </div>
-                </div>
-                <div class="about-content">
-
-                </div>
-            </div>
-        </section>
-
-
-        <!-- Contact Section -->
-        <section class="contact" id="contact">
-            <div class="container">
-                <h2 class="section-title">Diane's Email: dianekuen@gmail.com</h2>
-                <p style="max-width: 600px; margin: 0 auto 20px; font-size: 18px; color: #6B6B6B;">
-                    No obligation, just helpful guidance for your organization.
-                </p>
-
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer>
-            <div class="container footer-inner">
-                <p>&copy; 2026 Anacortes Nonprofit Navigator. Serving nonprofits in Anacortes and
-                    beyond.</p>
-                <div class="social-links">
-                    <a href="https://www.facebook.com/anonprofitnavigator" target="_blank"><img src="facebook-logo.webp"
-                            alt="Facebook" width="28" height="28"></a>
-                    <a href="https://www.instagram.com/anonprofitnavigator" target="_blank"><img
-                            src="instagram-logo.webp" alt="Instagram" width="28" height="28"></a>
-                </div>
-            </div>
-        </footer>
-
-        <script>
-            function showPage(pageName) {
-                // Hide all pages
-                document.querySelectorAll('.page').forEach(page => {
-                    page.classList.remove('active');
-                });
-
-                // Show selected page
-                document.getElementById(pageName + '-page').classList.add('active');
-
-                // Update nav active state
-                document.querySelectorAll('.nav-link').forEach(link => {
-                    link.classList.remove('active');
-                });
-                event.target.classList.add('active');
-
-                // Scroll to top
-                window.scrollTo(0, 0);
-
-                // Close mobile menu if open
-                document.getElementById('nav-menu').classList.remove('show');
-
-                return false;
-            }
-
-            function toggleMenu() {
-                document.getElementById('nav-menu').classList.toggle('show');
-            }
-        </script>
-        <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
+<section class="section--tight" style="padding-top:0">
+  <div class="container">
+    <div class="waypoint">
+      <div>
+        <img src="assets/waypoint-logo.png" alt="The Waypoint" width="120" height="120">
+        <span class="eyebrow">Not ready yet?</span>
+        <h2 style="font-size:clamp(28px,3.4vw,38px)">Read The Waypoint</h2>
+        <p class="muted" style="margin-top:12px">Practical operations ideas for mission-driven organizations. Free, once a month, and written for small teams.</p>
+        <div class="btn-row"><a class="btn btn-navy" href="https://thewaypoint.beehiiv.com">Subscribe for free</a></div>
+      </div>
+      <div>
+        <h3 class="hand" style="margin-bottom:10px">Recent issues</h3>
+        <ul class="issues">
+          <li><p class="date">November 2026</p><a href="https://thewaypoint.beehiiv.com/p/case-study-scheduling-a-month-of-social-media-with-ai">Case Study: Scheduling a Month of Social Media with AI</a></li>
+          <li><p class="date">October 2026</p><a href="https://thewaypoint.beehiiv.com/p/case-study-building-websites-with-ai-and-a-human">Case Study: Building Websites with AI (and a Human)</a></li>
+          <li><p class="date">September 2026</p><a href="https://thewaypoint.beehiiv.com/p/more-than-one-story">More Than One Story</a></li>
+          <li><p class="date">August 2026</p><a href="https://thewaypoint.beehiiv.com/p/from-garden-to-gallery-to-the-galaxy">From Garden, to Gallery, to the Galaxy</a></li>
+        </ul>
+        <p style="margin-top:14px"><a class="link-arrow" href="https://thewaypoint.beehiiv.com/archive">See all issues</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<section class="container noprint" aria-label="Get in touch">
+  <div class="cta-band">
+    <svg class="art" viewBox="0 0 400 110" aria-hidden="true"><path d="M6,86 C60,46 118,16 168,32 C200,42 210,76 188,90 C164,104 138,86 148,64 C158,42 198,36 236,56 C278,78 318,94 358,66" fill="none" stroke="#C65A52" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round"/><circle cx="380" cy="56" r="11" fill="#F0AE00"/></svg>
+    <div>
+      <h2>Your neighbor in nonprofit operations</h2>
+      <p>I'm right here in Anacortes and happy to meet in person or online. Start with a free 90-minute conversation, and you'll leave with clear next steps.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://calendar.app.google/pLgEQzZCpTb8WZA29">Book a free assessment</a>
+      <a class="btn btn-outline" href="mailto:dianekuen@gmail.com">Email me</a>
+    </div>
+  </div>
+</section>
+<footer class="site-footer noprint">
+  <svg class="footer-scene" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <circle cx="1170" cy="96" r="38" fill="#F0AE00"/>
+    <path d="M300,70 q9,-9 18,0 q9,-9 18,0 M344,92 q7,-7 14,0 q7,-7 14,0 M960,60 q8,-8 16,0 q8,-8 16,0" fill="none" stroke="#1C365C" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M110,170 C300,70 470,50 610,118 C690,156 676,206 636,198 C596,190 606,138 660,126 C800,96 960,160 1124,104" fill="none" stroke="#C65A52" stroke-width="4" stroke-dasharray="14 10" stroke-linecap="round"/>
+    <path d="M0,250 L150,175 L250,215 L410,120 L560,212 L700,165 L860,232 L1010,150 L1160,222 L1300,172 L1440,212 L1440,360 L0,360 Z" fill="#CCDDE4"/>
+    <path d="M410,120 L380,138 L398,140 L410,130 L424,142 L440,136 Z M1010,150 L984,166 L1000,168 L1010,160 L1022,170 L1036,164 Z" fill="#FFFFFF"/>
+    <path d="M0,282 C200,228 380,262 560,240 C760,212 940,268 1120,244 C1260,226 1360,252 1440,242 L1440,360 L0,360 Z" fill="#A7C4CF"/>
+    <rect x="0" y="298" width="1440" height="62" fill="#5B8CA3"/>
+    <path d="M120,322 q20,-8 40,0 t40,0 M520,336 q20,-8 40,0 t40,0 M980,326 q20,-8 40,0 t40,0 M1260,340 q20,-8 40,0 t40,0" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <g transform="translate(700 270)">
+      <path d="M0,22 H120 L108,40 H12 Z" fill="#FFFFFF" stroke="#1C365C" stroke-width="2.5"/>
+      <rect x="20" y="6" width="74" height="16" fill="#FFFFFF" stroke="#1C365C" stroke-width="2.5"/>
+      <rect x="20" y="16" width="74" height="5" fill="#5B8CA3"/>
+      <rect x="44" y="-6" width="12" height="12" fill="#C65A52" stroke="#1C365C" stroke-width="2"/>
+    </g>
+    <path d="M0,300 H330 C290,322 220,334 0,334 Z" fill="#2C4F63"/>
+    <path d="M1440,300 H1130 C1170,322 1250,336 1440,336 Z" fill="#2C4F63"/>
+    <g fill="#2C4F63">
+      <polygon points="30,302 52,214 74,302"/><polygon points="70,302 96,196 122,302"/><polygon points="120,302 140,232 160,302"/><polygon points="160,302 186,206 212,302"/><polygon points="214,302 232,244 250,302"/>
+      <polygon points="1180,302 1200,236 1220,302"/><polygon points="1222,302 1248,200 1274,302"/><polygon points="1276,302 1296,226 1316,302"/><polygon points="1320,302 1346,194 1372,302"/><polygon points="1374,302 1396,222 1418,302"/>
+    </g>
+    <rect x="0" y="352" width="1440" height="8" fill="#1C365C"/>
+  </svg>
+  <div class="footer-body">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <img class="footer-seal" src="assets/logo-circle.png" alt="Anacortes Nonprofit Navigator" width="132" height="132">
+        <p class="muted">Based in Anacortes. Serving Skagit County and nearby.</p>
+      </div>
+      <div>
+        <h2>Work with me</h2>
+        <ul>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="pricing.html">Pricing and FAQ</a></li>
+          <li><a href="https://calendar.app.google/pLgEQzZCpTb8WZA29">Book a free assessment</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Free tools</h2>
+        <ul>
+          <li><a href="health-check.html">Operations health check</a></li>
+          <li><a href="board.html">Board one-pager</a></li>
+          <li><a href="https://thewaypoint.beehiiv.com">The Waypoint newsletter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Say hello</h2>
+        <ul>
+          <li><a href="mailto:dianekuen@gmail.com">dianekuen@gmail.com</a></li>
+          <li><a href="https://www.facebook.com/anonprofitnavigator">Facebook</a></li>
+          <li><a href="https://www.instagram.com/anonprofitnavigator">Instagram</a></li>
+          <li><a href="about.html">About Diane</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© <span id="year">2026</span> Anacortes Nonprofit Navigator</span>
+      <span>Practical systems for mission-driven organizations</span>
+      <p class="footer-privacy"><strong>Privacy:</strong> This site uses Microsoft Clarity to see which pages are helpful. It collects anonymous usage data, like pages visited and clicks, without cookies and never your name or email. The operations health check doesn't use it, and never saves or sends your answers.</p>
+    </div>
+  </div>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
 </body>
-
 </html>

@@ -1,0 +1,144 @@
+// Anacortes Nonprofit Navigator — shared page behavior
+(function () {
+  var root = document.documentElement;
+  root.classList.remove('no-js');
+  root.classList.add('js');
+
+  // Mobile menu
+  var btn = document.querySelector('.menu-btn');
+  var nav = document.getElementById('site-nav');
+  if (btn && nav) {
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      nav.classList.toggle('is-open', !open);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+        nav.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.focus();
+      }
+    });
+  }
+
+  // Header shadow once the page scrolls
+  var header = document.querySelector('.site-header');
+  if (header) {
+    // Shrink to a slim bar after a real scroll; small gap avoids flicker as the header changes height
+    var scrolled = false;
+    var onScroll = function () {
+      var y = window.scrollY || 0;
+      if (!scrolled && y > 140) { scrolled = true; header.classList.add('is-scrolled'); }
+      else if (scrolled && y < 20) { scrolled = false; header.classList.remove('is-scrolled'); }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // Home page checklist
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.todo input'));
+  var nudge = document.getElementById('nudge');
+  var seal = document.getElementById('seal');
+  if (boxes.length && nudge) {
+    var lines = ['go on, check one off', 'nice, keep going', 'see? it gets lighter', 'almost there', 'one more!', ''];
+    boxes.forEach(function (b) {
+      b.addEventListener('change', function () {
+        var n = boxes.filter(function (x) { return x.checked; }).length;
+        nudge.textContent = lines[Math.min(n, lines.length - 1)];
+        // the stamp is an SVG drawing, so toggle the attribute (svg has no .hidden property)
+        if (seal) seal.toggleAttribute('hidden', n !== boxes.length);
+      });
+    });
+  }
+
+  // Share by email: build a mailto that includes the full address of a page on this site
+  Array.prototype.slice.call(document.querySelectorAll('a[data-share]')).forEach(function (a) {
+    var url = new URL(a.getAttribute('data-share'), location.href).href;
+    a.href = 'mailto:?subject=' + encodeURIComponent(a.getAttribute('data-subject') || '') +
+      '&body=' + encodeURIComponent((a.getAttribute('data-body') || '') + '\n\n' + url);
+  });
+
+  // Services: each card opens to show the full service (everything shows if scripts are off)
+  var svcList = document.querySelector('.svc-items');
+  if (svcList) {
+    svcList.parentNode.classList.add('js-acc');
+    var cards = Array.prototype.slice.call(svcList.querySelectorAll('.svc'));
+    var setOpen = function (card, on) {
+      card.classList.toggle('is-open', on);
+      card.querySelector('.svc-toggle').setAttribute('aria-expanded', on ? 'true' : 'false');
+      card.querySelector('.svc-body').inert = !on;
+    };
+    cards.forEach(function (card) {
+      var id = card.id;
+      var main = card.querySelector('.svc-main');
+      var detail = card.querySelector('.svc-detail');
+      var title = main.querySelector('h2');
+      var lead = main.querySelector('.lead');
+      var eyebrow = main.querySelector('.eyebrow');
+      // header: icon, situation, service name, a two-line preview and a plus button
+      var head = document.createElement('h2');
+      head.className = 'svc-head';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'svc-toggle';
+      btn.id = 'svc-btn-' + id;
+      btn.setAttribute('aria-controls', 'svc-body-' + id);
+      var icon = main.querySelector('.card-icon');
+      if (icon) btn.appendChild(icon);
+      var text = document.createElement('span');
+      text.innerHTML = '<span class="svc-label"></span><span class="svc-name"></span><span class="svc-teaser"></span>';
+      text.querySelector('.svc-label').textContent = card.getAttribute('data-label') || '';
+      text.querySelector('.svc-name').textContent = title.textContent;
+      text.querySelector('.svc-teaser').textContent = lead ? lead.textContent : '';
+      btn.appendChild(text);
+      var plus = document.createElement('span');
+      plus.className = 'svc-plus';
+      plus.setAttribute('aria-hidden', 'true');
+      btn.appendChild(plus);
+      head.appendChild(btn);
+      title.remove();
+      if (eyebrow) eyebrow.remove();
+      // body: wraps the existing content so it can slide open
+      var body = document.createElement('div');
+      body.className = 'svc-body';
+      body.id = 'svc-body-' + id;
+      body.setAttribute('role', 'region');
+      body.setAttribute('aria-labelledby', btn.id);
+      body.innerHTML = '<div class="svc-clip"><div class="svc-grid"></div></div>';
+      var grid = body.querySelector('.svc-grid');
+      grid.appendChild(main);
+      grid.appendChild(detail);
+      card.appendChild(head);
+      card.appendChild(body);
+      setOpen(card, false);
+      btn.addEventListener('click', function () {
+        var opening = !card.classList.contains('is-open');
+        cards.forEach(function (c) { if (c !== card) setOpen(c, false); });
+        setOpen(card, opening);
+        history.replaceState(null, '', opening ? '#' + id : location.pathname);
+        if (opening) setTimeout(function () { reveal(card); }, 320);
+      });
+    });
+    // bring an opened card's header into view if it ended up off screen
+    var reveal = function (card) {
+      var top = card.getBoundingClientRect().top;
+      var head = header ? header.offsetHeight : 0;
+      if (top < head + 10 || top > window.innerHeight * 0.5) {
+        window.scrollTo({ top: window.scrollY + top - head - 20, behavior: 'smooth' });
+      }
+    };
+    var openFromHash = function () {
+      var card = document.getElementById(location.hash.slice(1));
+      if (!card || cards.indexOf(card) < 0) return;
+      cards.forEach(function (c) { setOpen(c, c === card); });
+      setTimeout(function () { reveal(card); }, 50);
+    };
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+  }
+
+  // Footer year
+  var y = document.getElementById('year');
+  if (y) y.textContent = new Date().getFullYear();
+})();
