@@ -8,15 +8,21 @@
   var btn = document.querySelector('.menu-btn');
   var nav = document.getElementById('site-nav');
   if (btn && nav) {
+    var setMenu = function (open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      nav.classList.toggle('is-open', open);
+    };
     btn.addEventListener('click', function () {
-      var open = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
-      nav.classList.toggle('is-open', !open);
+      setMenu(btn.getAttribute('aria-expanded') !== 'true');
+    });
+    // a tap or click anywhere outside the menu closes it
+    // (pointerdown, because iPhones don't send clicks on plain page areas to the document)
+    document.addEventListener('pointerdown', function (e) {
+      if (nav.classList.contains('is-open') && !nav.contains(e.target) && !btn.contains(e.target)) setMenu(false);
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('is-open')) {
-        nav.classList.remove('is-open');
-        btn.setAttribute('aria-expanded', 'false');
+        setMenu(false);
         btn.focus();
       }
     });

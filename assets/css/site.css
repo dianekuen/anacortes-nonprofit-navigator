@@ -171,7 +171,10 @@ strong{font-weight:700}
   .nav a.btn{margin:16px 0 0;border-bottom:0;font-size:17px;padding:14px 20px}
   .no-js .header-inner{flex-wrap:wrap}
 }
-@media (max-width:380px){.brand img{height:30px}}
+/* phones: the name stacks on three lines (see <picture> in each header) so it stays readable */
+@media (max-width:600px){.brand{padding:9px 12px}.brand img{height:46px}}
+@media (max-width:380px){.brand{padding:8px}.brand img{height:40px}}
+@media (max-width:340px){.header-inner{gap:10px}.brand img{height:36px}}
 
 /* ---------- the waypoint path motif ---------- */
 .path-art{display:block;width:min(100%,340px);height:auto;margin:0 0 18px -6px}
