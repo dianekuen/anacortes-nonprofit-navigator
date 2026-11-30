@@ -623,6 +623,9 @@ strong{font-weight:700}
 .callout{background:var(--gold-50);border-radius:var(--radius);padding:20px 24px}
 .doc-foot{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
 .doc-foot img.logo{height:40px;width:auto}
+.doc-contact span{white-space:nowrap}
+/* phones: email moves under the name; text eases down only on very narrow screens so the email fits */
+@media screen and (max-width:520px){.doc-contact.small{font-size:min(16px,calc((100vw - 94px) / 18))}.doc-contact span{display:block}.doc-contact .sep,.doc-contact br{display:none}}
 .qr{display:flex;gap:14px;align-items:center;font-size:15px}
 .qr img{width:104px;height:104px}
 

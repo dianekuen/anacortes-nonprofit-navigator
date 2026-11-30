@@ -68,13 +68,11 @@ Microsoft Clarity (project `wxduf5h9xz`) is on every page except `health-check.h
 ## Still to do
 - Add a client quote if you get permission. A good spot is under the results on the home page.
 - Update `og:image` to the full web address once the domain is live (for example `https://yourdomain.org/assets/logo/og-image.png`).
-- Consider a domain email address in place of the Gmail address.
 
 ## Publishing on GitHub Pages
 1. Copy these files into your site's repository (or a new one).
 2. Commit and push.
 3. In the repository on GitHub, open Settings > Pages and publish from the main branch.
-4. Point bit.ly/a-n-n to the new address once it is live.
 
 ## Cleanup before publishing
 The `_to_delete` folder holds old backups. Delete it whenever you like. The `.gitignore` file keeps it out of GitHub either way.
