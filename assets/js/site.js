@@ -61,8 +61,12 @@
   // Share by email: build a mailto that includes the full address of a page on this site
   Array.prototype.slice.call(document.querySelectorAll('a[data-share]')).forEach(function (a) {
     var url = new URL(a.getAttribute('data-share'), location.href).href;
+    var pdf = a.getAttribute('data-pdf');
+    var links = pdf
+      ? 'Printable PDF: ' + new URL(pdf, location.href).href + '\nWeb version: ' + url
+      : url;
     a.href = 'mailto:?subject=' + encodeURIComponent(a.getAttribute('data-subject') || '') +
-      '&body=' + encodeURIComponent((a.getAttribute('data-body') || '') + '\n\n' + url);
+      '&body=' + encodeURIComponent((a.getAttribute('data-body') || '') + '\n\n' + links);
   });
 
   // Services: each card opens to show the full service (everything shows if scripts are off)
