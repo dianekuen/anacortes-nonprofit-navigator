@@ -72,6 +72,7 @@ strong{font-weight:700}
 /* ---------- layout ---------- */
 .container{width:100%;max-width:1180px;margin:0 auto;padding-inline:var(--gutter)}
 .container--narrow{max-width:860px}
+.container--doc{max-width:1000px}
 .section{padding-block:var(--section)}
 .section--tight{padding-block:clamp(40px,5vw,60px)}
 .section--white{background:var(--white);border-block:1px solid var(--line)}
