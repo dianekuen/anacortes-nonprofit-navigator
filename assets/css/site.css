@@ -549,7 +549,7 @@ strong{font-weight:700}
 .footer-body a{color:#fff}
 .footer-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
 @media (max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>:first-child{grid-column:1/-1}}
-.footer-seal{width:132px;height:132px;border-radius:50%;transform:rotate(-8deg);box-shadow:0 8px 20px rgba(0,0,0,.28);margin-bottom:18px}
+.footer-seal{width:150px;height:150px;border-radius:50%;transform:rotate(-8deg);box-shadow:0 8px 20px rgba(0,0,0,.28);margin-bottom:18px}
 .footer-grid h2{font-family:var(--hand);font-weight:600;font-size:26px;letter-spacing:0;color:var(--gold);margin-bottom:8px}
 .footer-grid ul{list-style:none;padding:0;display:grid;gap:8px}
 .footer-grid a{text-decoration:none}
