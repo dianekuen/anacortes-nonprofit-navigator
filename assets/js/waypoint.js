@@ -52,17 +52,31 @@
     heads.forEach(function (h) { spy.observe(h); });
   }
 
-  // ---------- subscribe form: show a plain button if the beehiiv form doesn't load ----------
+  // ---------- subscribe form ----------
+  // The beehiiv script draws the form inside .wp-embed.
+  // If the form doesn't appear (script blocked by an ad blocker, or beehiiv skips it for someone
+  // who just subscribed), show a Subscribe button instead of an empty box.
   var embeds = Array.prototype.slice.call(document.querySelectorAll('.wp-embed'));
-  if (embeds.length) {
-    setTimeout(function () {
-      embeds.forEach(function (box) {
-        var loaded = box.querySelector('iframe, form, [class*="beehiiv"], [id*="beehiiv"]');
-        var fb = box.querySelector('.wp-embed-fallback');
-        if (!loaded && fb) fb.hidden = false;
+  embeds.forEach(function (box) {
+    var fb = box.querySelector('.wp-embed-fallback');
+    if (!fb) return;
+    var hasForm = function () {
+      return Array.prototype.some.call(box.children, function (el) {
+        return el.tagName !== 'SCRIPT' && el !== fb && el.getBoundingClientRect().height > 20;
       });
-    }, 5000);
-  }
+    };
+    var check = function () {
+      if (box.classList.contains('is-blocked')) { fb.hidden = false; return; }
+      if (!hasForm()) fb.hidden = false;
+    };
+    setTimeout(check, 6000);
+    // if the form shows up late, put it back
+    if ('MutationObserver' in window) {
+      new MutationObserver(function () {
+        if (hasForm()) fb.hidden = true;
+      }).observe(box, { childList: true, subtree: true });
+    }
+  });
 
   // ---------- copy link ----------
   var copy = document.querySelector('[data-copy-link]');
