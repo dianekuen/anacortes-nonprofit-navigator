@@ -1,0 +1,273 @@
+/* The Waypoint: article pages
+   Builds on site.css (colors, fonts, buttons, header, footer).
+   The Waypoint's own look: an airmail letter. Postage stamp with the compass,
+   a postmark with the issue date, airmail stripes, and postcards for
+   previous and next issues. */
+
+/* ---------- breadcrumb ---------- */
+.wp-crumbs{font-size:15px;color:var(--ink-2);padding-top:clamp(22px,3vw,34px)}
+.wp-crumbs a{color:var(--ink-2);text-decoration:none}
+.wp-crumbs a:hover{color:var(--coral-ink);text-decoration:underline}
+.wp-crumbs span[aria-hidden]{margin:0 8px;color:#A9B4BF}
+
+/* ---------- masthead: the envelope front ---------- */
+.wp-mast{position:relative;margin-top:18px;padding:clamp(28px,4vw,52px) clamp(24px,4vw,56px) clamp(26px,3vw,40px);background:#fff;border-top:12px solid transparent;border-image:repeating-linear-gradient(135deg,var(--navy) 0 16px,#fff 16px 28px,var(--coral) 28px 44px,#fff 44px 56px,var(--steel) 56px 72px,#fff 72px 84px) 12 0 0 0;box-shadow:0 10px 28px rgba(28,54,92,.12)}
+.wp-mast-text{padding-right:clamp(0px,15vw,190px)}
+.wp-mast-text .wp-dek,.wp-mast-text .wp-byline{max-width:760px}
+.wp-mast-text>.wp-tags{margin-top:18px}
+.wp-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:16px}
+.wp-kicker .hand{font-size:clamp(24px,2.4vw,28px);transform:rotate(-2deg)}
+.wp-tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.wp-tags a{display:inline-block;font-size:14px;font-weight:700;line-height:1;padding:7px 12px;border:1.5px solid var(--navy);border-radius:999px;background:var(--t,var(--sky));color:var(--navy);text-decoration:none}
+.wp-tags a:hover{filter:brightness(.95);color:var(--navy)}
+.wp-mast h1{font-size:clamp(36px,5vw,58px);line-height:1.06}
+.wp-dek{margin-top:18px;font-family:var(--serif);font-weight:600;font-size:clamp(19px,2vw,23px);line-height:1.4;color:var(--ink-2);max-width:34em}
+.wp-byline{display:flex;align-items:center;gap:14px;margin-top:26px;padding-top:20px;border-top:2px dashed var(--line);font-size:16px;color:var(--ink-2)}
+.wp-byline img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--navy)}
+.wp-byline strong{display:block;color:var(--navy);font-size:17px}
+
+/* postmark (the issue date), top right of the envelope */
+.wp-post{position:absolute;top:clamp(22px,3vw,34px);right:clamp(20px,3vw,40px);width:190px;height:150px;pointer-events:none}
+.wp-postmark{position:absolute;left:0;top:6px;width:132px;height:132px;transform:rotate(-12deg);opacity:.85}
+
+/* The Waypoint logo: a gold-framed badge (only the postmark gets the mail look) */
+.wp-logo{display:block;flex:none;background:#F7F7F4;border:1.5px solid var(--gold);border-radius:14px;padding:4px;box-shadow:0 4px 12px rgba(28,54,92,.1)}
+.wp-logo img{display:block;width:100%;height:auto;border-radius:10px}
+
+/* return address, top left of the envelope (the postmark sits top right) */
+.wp-from{display:flex;align-items:center;gap:12px;margin:0 0 clamp(22px,3vw,30px);font-size:15px;line-height:22px;color:var(--ink-2)}
+/* the badge is exactly as tall as the two lines of text beside it (24px + 22px) */
+.wp-from .mark{width:46px;height:46px;flex:none;overflow:hidden;border:1.5px solid var(--gold);border-radius:10px;background:#F7F7F4}
+/* show just the compass: zoom past the wordmark, which sits right beside it in text */
+.wp-from .mark img{width:100%;height:100%;transform:scale(1.5);transform-origin:50% 33%}
+.wp-from strong{display:block;font-family:var(--serif);font-size:20px;line-height:24px;color:var(--navy)}
+.wp-titlebox h1{max-width:20ch}
+
+/* article masthead: logo beside the title */
+.wp-headline{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2.4vw,28px);align-items:center;max-width:900px}
+.wp-headline .wp-logo{width:clamp(92px,9vw,118px)}
+
+/* ---------- page layout: letter + side rail ---------- */
+.wp-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:clamp(28px,4vw,56px);align-items:start;margin-top:clamp(28px,4vw,44px)}
+.wp-rail{position:sticky;top:150px;display:grid;gap:22px;font-size:16px}
+.wp-rail h2{font-family:var(--hand);font-weight:600;font-size:26px;letter-spacing:0;color:var(--coral-ink);margin-bottom:8px}
+.wp-toc{list-style:none;padding:0;margin:0;border-left:3px dashed var(--coral);display:grid;gap:2px}
+.wp-toc a{display:block;padding:6px 0 6px 16px;margin-left:-3px;border-left:3px solid transparent;color:var(--ink-2);text-decoration:none;line-height:1.35}
+.wp-toc a:hover,.wp-toc a[aria-current]{color:var(--navy);border-left-color:var(--gold);font-weight:700}
+.wp-share{display:flex;flex-wrap:wrap;gap:8px}
+.wp-share a,.wp-share button{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;padding:0}
+.wp-share a:hover,.wp-share button:hover{background:var(--navy);color:#fff}
+.wp-share svg{width:20px;height:20px}
+.wp-rail-sub{background:var(--butter);padding:20px 18px 18px;transform:rotate(1.2deg);box-shadow:0 10px 14px -8px rgba(28,54,92,.4);position:relative}
+.wp-rail-sub::before{content:"";position:absolute;top:-9px;left:50%;width:56px;height:18px;margin-left:-28px;background:rgba(255,255,255,.65)}
+.wp-rail-sub p{font-size:15.5px;line-height:1.45}
+.wp-rail-sub .btn{margin-top:12px;min-height:44px;padding:10px 18px;font-size:15.5px;width:100%}
+
+/* ---------- the letter (article body) ---------- */
+.wp-letter{position:relative;background:#fff;border:1px solid var(--line);border-radius:4px;padding:clamp(26px,5vw,60px) clamp(22px,5vw,64px) clamp(30px,5vw,56px);box-shadow:0 1px 2px rgba(19,38,63,.05),0 10px 30px rgba(19,38,63,.07)}
+.wp-letter::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:repeating-linear-gradient(135deg,var(--navy) 0 10px,#fff 10px 16px,var(--coral) 16px 26px,#fff 26px 32px,var(--steel) 32px 42px,#fff 42px 48px);border-radius:4px 0 0 4px}
+.prose{font-size:19px;line-height:1.7;max-width:68ch}
+.prose>*+*{margin-top:1.05em}
+.prose h2{font-size:clamp(27px,3vw,34px);margin-top:1.9em;scroll-margin-top:150px;position:relative}
+.prose h2::before{content:"";display:block;width:64px;height:12px;margin-bottom:14px;background:radial-gradient(circle at 58px 6px,var(--gold) 5.5px,transparent 6px),repeating-linear-gradient(90deg,var(--coral) 0 7px,transparent 7px 12px) 0 5px/46px 2.5px no-repeat}
+.prose h3{font-size:clamp(21px,2.2vw,24px);margin-top:1.6em}
+.prose h4{margin-top:1.4em}
+.prose h2+*,.prose h3+*{margin-top:.6em}
+.prose ul,.prose ol{padding-left:1.3em}
+.prose li+li{margin-top:.35em}
+.prose ul li::marker{color:var(--coral)}
+.prose a{color:var(--navy);text-decoration-color:var(--coral);text-decoration-thickness:2px}
+.prose a:hover{color:var(--coral-ink)}
+.prose .note{font-style:italic;color:var(--ink-2);font-size:17px}
+
+/* "The Short Version": a summary note card at the top */
+.wp-summary{position:relative;margin-block:1.6em!important;background:var(--butter);padding:30px clamp(20px,3vw,32px) 24px;transform:rotate(-.6deg);box-shadow:0 14px 20px -12px rgba(28,54,92,.45)}
+.wp-summary::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:20px;margin-left:-42px;background:rgba(255,255,255,.65);box-shadow:0 1px 2px rgba(28,54,92,.15)}
+.wp-summary .hand{font-size:32px;font-weight:700;color:var(--navy);margin-bottom:12px}
+.wp-summary-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
+.wp-summary h3{font-family:var(--sans);font-size:17px;font-weight:700;margin:0 0 8px}
+.wp-summary ul{list-style:none;padding:0;font-size:17px;line-height:1.5}
+.wp-summary li{position:relative;padding-left:26px}
+.wp-summary li+li{margin-top:6px}
+.wp-summary li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:3px solid var(--coral);border-bottom:3px solid var(--coral);transform:rotate(-45deg)}
+.wp-summary .human li::before{width:9px;height:9px;border:0;border-radius:50%;background:var(--steel);transform:none;top:.5em}
+.wp-summary .bottom{margin-top:18px;padding-top:14px;border-top:2px dashed rgba(28,54,92,.22);font-family:var(--serif);font-weight:600;font-size:19px}
+
+/* pull quote: handwritten in the margin of the letter */
+.wp-pull{margin:1.8em 0!important;padding:4px 0 4px 26px;border-left:4px solid var(--gold)}
+.wp-pull p{font-family:var(--hand);font-weight:600;font-size:clamp(30px,3.4vw,38px);line-height:1.12;color:var(--coral-ink)}
+.wp-pull p+p{margin-top:6px;font-family:var(--sans);font-weight:400;font-size:18px;line-height:1.5;color:var(--navy)}
+
+/* callout box for asides like pricing notes */
+.wp-callout{background:var(--sky);border-radius:var(--radius);padding:20px 24px;font-size:18px}
+.wp-callout strong:first-child{display:block;font-family:var(--serif);font-size:20px;margin-bottom:4px}
+
+/* tables */
+.wp-table-wrap{margin-inline:calc(-1*clamp(0px,2vw,20px))}
+.wp-table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+.wp-table th,.wp-table td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+.wp-table thead th{background:var(--navy);color:#fff;font-size:15px}
+.wp-table thead th:first-child{border-radius:8px 0 0 0}
+.wp-table thead th:last-child{border-radius:0 8px 0 0}
+.wp-table tbody th{font-family:var(--serif);font-weight:600;color:var(--navy);width:22%}
+.wp-table tbody tr:nth-child(even){background:#F8FAFB}
+.wp-table td:last-child{background:rgba(207,227,212,.35)}
+
+/* sign-off at the end of the letter */
+/* signed at the bottom right, like a letter */
+.wp-signoff{margin-top:2.4em!important;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding-right:clamp(0px,3vw,24px)}
+.wp-signoff .hand{font-size:clamp(36px,4vw,44px);color:var(--navy);transform:rotate(-4deg)}
+.wp-signoff img{width:36px;height:36px;flex:none;margin-top:-14px}
+
+/* ---------- after the letter ---------- */
+.wp-after{display:grid;gap:clamp(36px,5vw,60px);margin-top:clamp(40px,5vw,64px)}
+
+/* about the author: polaroid + note */
+.wp-author{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(24px,4vw,44px);align-items:center}
+.wp-author .photo{margin:0;width:200px;max-width:200px;padding:10px 10px 12px}
+.wp-author .photo figcaption{font-size:22px}
+.wp-author h2{font-size:clamp(26px,3vw,32px)}
+.wp-author p.muted{margin-top:10px;max-width:40em}
+.wp-author .btn-row{margin-top:18px}
+
+/* subscribe: the airmail panel from the Resources page */
+.wp-sub.waypoint{transform:rotate(-.4deg);align-items:center}
+.wp-sub .wp-sub-head{display:flex;gap:18px;align-items:center}
+.wp-sub .wp-sub-head img{width:104px;height:104px;margin:0;flex:none}
+.wp-sub h2{font-size:clamp(26px,3vw,34px)}
+.wp-form{display:flex;flex-wrap:wrap;gap:12px}
+.wp-form label{flex:1 1 100%;font-weight:700;font-size:16px}
+.wp-form input{flex:1 1 220px;min-height:52px;padding:12px 16px;font:inherit;font-size:17px;border:1.5px solid var(--navy);border-radius:999px;background:#fff;color:var(--navy)}
+.wp-form .btn{min-height:52px}
+.wp-form-note{margin-top:12px;font-size:15px;color:var(--ink-2)}
+
+/* previous / next issues as postcards */
+.wp-pn{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.wp-card{position:relative;display:flex;flex-direction:column;gap:8px;min-height:170px;padding:22px 24px 22px;background:#fff;border:1.5px solid var(--navy);border-radius:6px;text-decoration:none;color:var(--ink);box-shadow:6px 6px 0 var(--sh,var(--sky));transition:transform .15s,box-shadow .15s}
+.wp-card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--sh,var(--sky));color:var(--ink)}
+.wp-card .hand{font-size:24px}
+.wp-card h3{font-size:21px;padding-right:56px}
+.wp-card .date{margin-top:auto;font-size:14px;font-weight:700;color:var(--ink-2)}
+.wp-card .wp-dot{position:absolute;top:16px;right:16px;width:40px;height:40px}
+.wp-card--next{--sh:var(--peach);text-align:right}
+.wp-card--next h3{padding-right:0;padding-left:56px}
+.wp-card--next .wp-dot{right:auto;left:16px}
+.wp-card--soon{border-style:dashed;box-shadow:none;background:transparent}
+.wp-card--soon:hover{transform:none;box-shadow:none}
+.wp-all{text-align:center}
+
+/* ---------- narrow screens ---------- */
+@media (max-width:1020px){
+  .wp-layout{grid-template-columns:1fr}
+  .wp-rail{position:static;order:2;grid-template-columns:1fr 1fr;align-items:start}
+  .wp-rail .wp-toc-box{display:none}
+}
+@media (max-width:760px){
+  .wp-post{position:relative;top:auto;right:auto;float:right;width:84px;height:80px;margin:0 -8px 4px 10px}
+  .wp-postmark{width:72px;height:72px;top:2px}
+  .wp-headline{grid-template-columns:1fr;gap:16px}
+  .wp-headline .wp-logo{width:82px}
+  .wp-from{margin-bottom:18px}
+  .wp-mast-text{padding-right:0}
+  .wp-summary-cols{grid-template-columns:1fr}
+  .wp-author{grid-template-columns:1fr;justify-items:start}
+  .wp-pn{grid-template-columns:1fr}
+  .wp-rail{grid-template-columns:1fr}
+  .wp-rail-sub{display:none}
+  .prose{font-size:18px}
+  .wp-table thead{display:none}
+  .wp-table tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+  .wp-table th,.wp-table td{display:block;border:0;padding:4px 0}
+  .wp-table tbody tr:nth-child(even){background:none}
+  .wp-table td:last-child{background:none}
+  .wp-table td::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;color:var(--ink-2)}
+}
+
+/* ======================================================================
+   The Waypoint home page (/waypoint/): masthead, latest issue, topic
+   filters and every issue as a postcard
+   ====================================================================== */
+.wpi-mast{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:center;margin-top:clamp(22px,3vw,34px)}
+.wpi-mast .wp-mast-text{padding-right:0}
+.wpi-title{display:flex;align-items:center;gap:clamp(16px,2.4vw,26px)}
+.wpi-title .wp-logo{width:clamp(100px,11vw,136px)}
+.wpi-mast h1{font-size:clamp(40px,5.6vw,64px)}
+.wpi-mast .lead{margin-top:18px}
+.wpi-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:16px;color:var(--ink-2)}
+.wpi-facts span{display:flex;align-items:center;gap:8px}
+.wpi-facts i{width:10px;height:10px;border-radius:50%;background:var(--gold);display:block}
+.wpi-signup{background:var(--butter);padding:30px clamp(20px,3vw,30px) 24px;transform:rotate(1.2deg);box-shadow:0 14px 20px -12px rgba(28,54,92,.45);position:relative}
+.wpi-signup::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:20px;margin-left:-42px;background:rgba(255,255,255,.65);box-shadow:0 1px 2px rgba(28,54,92,.15)}
+.wpi-signup .hand{font-size:30px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.wpi-signup p{font-size:16.5px}
+.wpi-signup .wp-form{margin-top:14px}
+.wpi-signup .wp-form label{position:absolute;left:-9999px}
+
+/* latest issue: the big envelope */
+.wpi-latest{position:relative;margin-top:clamp(40px,5vw,60px)}
+.wpi-latest .wp-mast-text{max-width:none}
+.wpi-latest h2{font-size:clamp(30px,3.6vw,42px)}
+.wpi-latest h2 a{text-decoration:none}
+.wpi-latest h2 a:hover{text-decoration:underline;text-decoration-color:var(--coral)}
+.wpi-latest .wp-dek{margin-top:12px}
+.wpi-latest .btn-row{margin-top:22px}
+
+/* topic filter: sticker tabs like the main menu */
+.wpi-bar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 28px;margin-top:clamp(48px,6vw,72px);border-bottom:1.5px solid var(--navy)}
+.wpi-bar h2{font-size:clamp(28px,3.2vw,36px);padding-bottom:14px}
+.wpi-filters{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end}
+.wpi-filters button{font:inherit;font-weight:700;font-size:15px;line-height:1.2;color:var(--navy);background:var(--tab,#fff);border:1.5px solid var(--navy);border-bottom:0;border-radius:10px 10px 0 0;padding:9px 14px 10px;cursor:pointer;min-height:44px}
+.wpi-filters button:hover{filter:brightness(.96)}
+.wpi-filters button[aria-pressed=true]{padding-top:13px;margin-bottom:-1.5px;position:relative;z-index:1;box-shadow:inset 0 3px 0 var(--gold)}
+.wpi-filters small{font-weight:400;color:var(--ink-2);margin-left:4px}
+.wpi-showing{margin-top:16px;font-size:16px;color:var(--ink-2)}
+
+/* every issue as a postcard */
+.wpi-grid{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:30px 26px}
+.wpi-card{position:relative;height:100%;display:flex;flex-direction:column;gap:10px;padding:22px 24px 20px;background:#fff;border:1.5px solid var(--navy);border-radius:6px;box-shadow:6px 6px 0 var(--sh,var(--sky));transition:transform .15s,box-shadow .15s}
+.wpi-card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--sh,var(--sky))}
+.wpi-card .date{font-size:14px;font-weight:700;color:var(--ink-2);padding-right:58px}
+.wpi-card h3{font-size:22px;line-height:1.22;padding-right:40px}
+.wpi-card h3 a{text-decoration:none}
+.wpi-card h3 a::after{content:"";position:absolute;inset:0}
+.wpi-card h3 a:hover{color:var(--navy)}
+.wpi-card:hover h3 a{text-decoration:underline;text-decoration-color:var(--coral)}
+.wpi-card p.sum{color:var(--ink-2);font-size:16.5px;line-height:1.5}
+.wpi-card .wp-tags{margin-top:auto;padding-top:10px;border-top:1px dashed #C9CFD6;position:relative;z-index:1}
+.wpi-card .wp-tags span{display:inline-block;font-size:13px;font-weight:700;line-height:1;padding:6px 10px;border:1.5px solid var(--navy);border-radius:999px;background:var(--t,var(--sky))}
+/* a little topic-colored stamp in the corner */
+.wpi-card .wp-dot{position:absolute;top:16px;right:16px;width:40px;height:40px;transition:transform .3s}
+.wpi-card:hover .wp-dot{transform:rotate(-20deg)}
+.wpi-empty{margin-top:24px;padding:24px;border:2px dashed var(--line);border-radius:var(--radius);text-align:center;color:var(--ink-2)}
+
+@media (max-width:860px){
+  .wpi-mast{grid-template-columns:1fr}
+  .wpi-signup{max-width:520px}
+}
+@media (max-width:600px){
+  .wpi-title{align-items:flex-start;flex-direction:column}
+  .wpi-bar{border-bottom:0}
+  .wpi-filters button{border:1.5px solid var(--navy);border-radius:999px;padding:8px 14px;min-height:40px}
+  .wpi-filters button[aria-pressed=true]{margin:0;padding-top:8px;background:var(--navy);color:#fff;box-shadow:none}
+  .wpi-filters button[aria-pressed=true] small{color:#D6E0EA}
+}
+
+/* opening ornament at the top of the letter: the route meeting a small compass */
+.prose>.wp-orn{display:flex;justify-content:center;margin:0 auto clamp(22px,3vw,32px)}
+.wp-orn svg{width:min(290px,80%);height:auto}
+
+/* images inside an article */
+.prose figure{margin:1.6em 0}
+.prose figure img{width:100%;border-radius:8px;border:1px solid var(--line)}
+.prose figcaption{margin-top:8px;font-family:var(--hand);font-weight:600;font-size:22px;line-height:1.2;color:var(--ink-2);text-align:center}
+
+/* subscribe: the beehiiv embed form fills the width of its box */
+.wp-embed{width:100%;min-height:56px}
+.wp-embed iframe{display:block;width:100%;max-width:100%;border:0}
+.wpi-signup .wp-embed{margin-top:14px}
+
+/* copy-link confirmation */
+.wp-copied{font-size:14px;color:var(--ink-2);min-height:1.4em;margin-top:6px}
+
+@media (prefers-reduced-motion:reduce){.wpi-card,.wp-card,.wpi-card .wp-dot{transition:none}}
+#subscribe{scroll-margin-top:170px}
