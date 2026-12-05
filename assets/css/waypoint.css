@@ -271,3 +271,29 @@
 
 @media (prefers-reduced-motion:reduce){.wpi-card,.wp-card,.wpi-card .wp-dot{transition:none}}
 #subscribe{scroll-margin-top:170px}
+
+/* older issues: their original banner starts the article (it is also their social preview image) */
+.prose>.wp-banner{margin:0 0 clamp(24px,3vw,34px)}
+.wp-banner img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);box-shadow:0 8px 20px -12px rgba(28,54,92,.35)}
+/* a narrower image floats right and the opening paragraphs wrap around it */
+.prose>.wp-banner--side{float:right;width:min(44%,320px);margin:4px 0 18px 26px}
+.prose h2,.prose .wp-summary,.prose .wp-table-wrap,.prose .wp-callout{clear:both}
+@media (max-width:600px){.prose>.wp-banner--side{float:none;width:100%;margin:0 0 24px}}
+
+/* checklist card: beehiiv's boxed sections, like "Putting it into practice" */
+.wp-box{clear:both;margin-block:1.6em!important;background:#fff;border:1.5px solid var(--navy);border-radius:6px;box-shadow:6px 6px 0 var(--sky);padding:clamp(20px,3vw,28px) clamp(20px,3vw,30px)}
+.wp-box>*+*{margin-top:.8em}
+.wp-box-title{font-family:var(--serif);font-weight:700;font-size:clamp(21px,2.2vw,24px);line-height:1.25;color:var(--navy)}
+.wp-box h4{font-family:var(--hand);font-weight:600;font-size:25px;color:var(--coral-ink);margin-top:1em}
+.wp-box ul{list-style:none;padding:0}
+.wp-box li{position:relative;padding-left:28px}
+.wp-box li+li{margin-top:.5em}
+.wp-box li::before{content:"";position:absolute;left:2px;top:.5em;width:12px;height:7px;border-left:3px solid var(--coral);border-bottom:3px solid var(--coral);transform:rotate(-45deg)}
+.prose figcaption{font-size:22px}
+
+/* empty checkboxes for a checklist the reader works through */
+.prose .wp-check{list-style:none;padding:0}
+.prose .wp-check li{position:relative;padding-left:34px}
+.prose .wp-check li::before{content:"";position:absolute;left:0;top:.3em;width:18px;height:18px;border:2px solid var(--navy);border-radius:4px;background:#fff}
+.prose h4{font-family:var(--serif);font-size:19px;margin-top:1.4em}
+.prose .wp-callout ul{margin-top:8px;padding-left:1.2em}

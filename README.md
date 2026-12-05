@@ -58,7 +58,7 @@ Client names, organization types and project status are left out everywhere. Ple
 | Fundraising operations | Check whether Washington's charities program requires registration for paid fundraising help |
 
 ## Analytics and privacy
-Microsoft Clarity (project `wxduf5h9xz`) is on every page except `health-check.html`, which promises that answers are never saved or sent. Every footer has a short privacy note. If you add Clarity to the health check, change that promise and the footer note first. Cookies are turned off in the Clarity project settings, so no code change or cookie banner is needed. If you turn cookies back on, update the footer note.
+Microsoft Clarity was removed in December 2026 (it records clicks and scrolling and shares that data with Microsoft). For page counts, turn on Cloudflare Web Analytics in the Cloudflare dashboard: it needs no cookies and no code change when the site runs through Cloudflare's proxy. Every footer has a one-line privacy note. If you add any tool that tracks visitors, update that note on every page.
 
 ## Checks once the site is live
 - Test on a real phone.
