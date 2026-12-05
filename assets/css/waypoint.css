@@ -277,7 +277,8 @@
 .wp-banner img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);box-shadow:0 8px 20px -12px rgba(28,54,92,.35)}
 /* a narrower image floats right and the opening paragraphs wrap around it */
 .prose>.wp-banner--side{float:right;width:min(44%,320px);margin:4px 0 18px 26px}
-.prose h2,.prose .wp-summary,.prose .wp-table-wrap,.prose .wp-callout{clear:both}
+.prose>.wp-banner--side+h2{margin-top:0}
+.prose .wp-summary,.prose .wp-table-wrap,.prose .wp-callout{clear:both}
 @media (max-width:600px){.prose>.wp-banner--side{float:none;width:100%;margin:0 0 24px}}
 
 /* checklist card: beehiiv's boxed sections, like "Putting it into practice" */
