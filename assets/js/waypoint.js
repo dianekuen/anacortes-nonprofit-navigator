@@ -69,6 +69,13 @@
       if (box.classList.contains('is-blocked')) { fb.hidden = false; return; }
       if (!hasForm()) fb.hidden = false;
     };
+    // Already subscribed? beehiiv leaves a cookie and skips the form. Show the button right away.
+    var script = box.querySelector('script[data-beehiiv-form]');
+    if (/(^|;\s*)bhv_[^=;]+_subscribed=/.test(document.cookie) ||
+        (script && script.hasAttribute('data-bhv-suppressed'))) {
+      fb.hidden = false;
+    }
+    box.addEventListener('beehiiv:form-suppressed', function () { fb.hidden = false; });
     setTimeout(check, 6000);
     // if the form shows up late, put it back
     if ('MutationObserver' in window) {
