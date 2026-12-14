@@ -1,0 +1,4 @@
+# GitHub Pages (Jekyll) settings.
+# old-site/ is kept in the repository for reference but is not published.
+exclude:
+  - old-site/
