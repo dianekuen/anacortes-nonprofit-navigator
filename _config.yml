@@ -1,4 +1,5 @@
 # GitHub Pages (Jekyll) settings.
-# old-site/ is kept in the repository for reference but is not published.
+# old-site/ and sunflower/ are kept in the repository for reference but are not published.
 exclude:
   - old-site/
+  - sunflower/

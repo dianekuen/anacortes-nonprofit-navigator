@@ -6,6 +6,24 @@
     { name: 'Files and processes', step: 'Move shared files out of personal accounts into shared drives, and write down your two most important processes.' },
     { name: 'Website', step: 'Make sure at least two people can update the site, and test your donate button on a phone this week.' }
   ];
+  var tips = [
+    'Add a second admin to your email, website and donor database. Bank access is different: follow your financial controls, with signers set by the board.',
+    'Set up a password manager with a shared vault for organization logins, and move shared passwords into it.',
+    'Turn on two-step verification for email first, then the website and donor database.',
+    'Write a one-page checklist of every account to close or change when someone leaves.',
+    'Pick one home for donor and contact data, and start merging the spreadsheets into it.',
+    'Build one standard donor report you can run in minutes, and save it so anyone can rerun it.',
+    'Move shared files out of personal accounts into a shared drive with a simple folder structure.',
+    'Write down your two most important processes so someone else could step in.',
+    'Confirm backups run automatically, then try restoring one file.',
+    'Make sure two people can update the site, and test your donate button on a phone this week.'
+  ];
+  var reads = [
+    ['Don\u2019t Get Locked Out', 'waypoint/don-t-get-locked-out/'],
+    ['Stewardship of Everyday Donors', 'waypoint/stewardship-of-everyday-donors/'],
+    ['The Hidden Cost of \u201cSet It and Forget It\u201d', 'waypoint/the-hidden-cost-of-set-it-and-forget-it/'],
+    ['Three Clicks to the Center', 'waypoint/three-clicks-to-the-center/']
+  ];
   var qArea = [0, 0, 0, 0, 1, 1, 2, 2, 2, 3];
   var a = qArea.map(function () { return null; });
   var opts = Array.prototype.slice.call(document.querySelectorAll('.opt'));
@@ -34,9 +52,16 @@
     });
     var fills = document.querySelectorAll('.hc-fill'), pcEls = document.querySelectorAll('.hc-pct');
     pcts.forEach(function (p, i) { fills[i].style.width = p.pct + '%'; pcEls[i].textContent = p.pct + '%'; });
-    var weak = pcts.filter(function (p) { return p.pct < 100; }).sort(function (x, y) { return x.pct - y.pct; }).slice(0, 2);
-    var steps = weak.length ? weak.map(function (p) { return [areas[p.k].name, areas[p.k].step]; })
+    // up to three tips from the answers: "Not yet" (0) first, then "Sometimes" (1), in question order
+    var gaps = [];
+    [0, 1].forEach(function (v) { a.forEach(function (x, i) { if (x === v) gaps.push(i); }); });
+    var steps = gaps.length ? gaps.slice(0, 3).map(function (i) { return [areas[qArea[i]].name, tips[i]]; })
       : [['Keep it up', 'Schedule a yearly check-up so your systems stay this healthy as your team and tools change.']];
+    // point to a Waypoint issue for the weakest area
+    var weakest = pcts.slice().sort(function (x, y) { return x.pct - y.pct; })[0];
+    var link = $('hc-read-link');
+    if (link && weakest.pct < 100) { link.textContent = reads[weakest.k][0]; link.href = reads[weakest.k][1]; $('hc-read').hidden = false; }
+    else if (link) { $('hc-read').hidden = true; }
     var ol = $('hc-steps'); ol.innerHTML = '';
     steps.forEach(function (s) {
       var li = document.createElement('li'); var st = document.createElement('strong');
