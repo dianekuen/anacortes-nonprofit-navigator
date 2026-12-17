@@ -16,11 +16,11 @@
 .wp-mast-text .wp-dek,.wp-mast-text .wp-byline{max-width:760px}
 .wp-mast-text>.wp-tags{margin-top:18px}
 .wp-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:16px}
-.wp-kicker .hand{font-size:clamp(24px,2.4vw,28px);transform:rotate(-2deg)}
+
 .wp-tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
 .wp-tags a{display:inline-block;font-size:14px;font-weight:700;line-height:1;padding:7px 12px;border:1.5px solid var(--navy);border-radius:999px;background:var(--t,var(--sky));color:var(--navy);text-decoration:none}
 .wp-tags a:hover{filter:brightness(.95);color:var(--navy)}
-.wp-mast h1{font-size:clamp(36px,5vw,58px);line-height:1.06}
+.wp-mast h1{font-size:clamp(36px,4.4vw,56px);line-height:1.06}
 .wp-dek{margin-top:18px;font-family:var(--serif);font-weight:600;font-size:clamp(19px,2vw,23px);line-height:1.4;color:var(--ink-2);max-width:34em}
 .wp-byline{display:flex;align-items:center;gap:14px;margin-top:26px;padding-top:20px;border-top:2px dashed var(--line);font-size:16px;color:var(--ink-2)}
 .wp-byline img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--navy)}
@@ -28,7 +28,7 @@
 
 /* postmark (the issue date), top right of the envelope */
 .wp-post{position:absolute;top:clamp(22px,3vw,34px);right:clamp(20px,3vw,40px);width:190px;height:150px;pointer-events:none}
-.wp-postmark{position:absolute;left:0;top:6px;width:132px;height:132px;transform:rotate(-12deg);opacity:.85}
+.wp-postmark{position:absolute;left:0;top:6px;width:132px;height:132px;opacity:.85}
 
 /* The Waypoint logo: a gold-framed badge (only the postmark gets the mail look) */
 .wp-logo{display:block;flex:none;background:#F7F7F4;border:1.5px solid var(--gold);border-radius:14px;padding:4px;box-shadow:0 4px 12px rgba(28,54,92,.1)}
@@ -50,7 +50,7 @@
 /* ---------- page layout: letter + side rail ---------- */
 .wp-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:clamp(28px,4vw,56px);align-items:start;margin-top:clamp(28px,4vw,44px)}
 .wp-rail{position:sticky;top:150px;display:grid;gap:22px;font-size:16px}
-.wp-rail h2{font-family:var(--hand);font-weight:600;font-size:26px;letter-spacing:0;color:var(--coral-ink);margin-bottom:8px}
+.wp-rail h2{font-family:var(--sans);font-weight:700;font-size:14px;line-height:1.3;letter-spacing:.09em;text-transform:uppercase;color:var(--coral-ink);margin-bottom:8px}
 .wp-toc{list-style:none;padding:0;margin:0;border-left:3px dashed var(--coral);display:grid;gap:2px}
 .wp-toc a{display:block;padding:6px 0 6px 16px;margin-left:-3px;border-left:3px solid transparent;color:var(--ink-2);text-decoration:none;line-height:1.35}
 .wp-toc a:hover,.wp-toc a[aria-current]{color:var(--navy);border-left-color:var(--gold);font-weight:700}
@@ -58,8 +58,7 @@
 .wp-share a,.wp-share button{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;padding:0}
 .wp-share a:hover,.wp-share button:hover{background:var(--navy);color:#fff}
 .wp-share svg{width:20px;height:20px}
-.wp-rail-sub{background:var(--butter);padding:20px 18px 18px;transform:rotate(1.2deg);box-shadow:0 10px 14px -8px rgba(28,54,92,.4);position:relative}
-.wp-rail-sub::before{content:"";position:absolute;top:-9px;left:50%;width:56px;height:18px;margin-left:-28px;background:rgba(255,255,255,.65)}
+.wp-rail-sub{background:var(--butter);padding:20px 18px 18px;box-shadow:0 10px 14px -8px rgba(28,54,92,.4);position:relative}
 .wp-rail-sub p{font-size:15.5px;line-height:1.45}
 .wp-rail-sub .btn{margin-top:12px;min-height:44px;padding:10px 18px;font-size:15.5px;width:100%}
 
@@ -78,12 +77,12 @@
 .prose ul li::marker{color:var(--coral)}
 .prose a{color:var(--navy);text-decoration-color:var(--coral);text-decoration-thickness:2px}
 .prose a:hover{color:var(--coral-ink)}
+.prose a.btn,.prose a.btn:hover{color:#fff;text-decoration:none}
 .prose .note{font-style:italic;color:var(--ink-2);font-size:17px}
 
 /* "The Short Version": a summary note card at the top */
-.wp-summary{position:relative;margin-block:1.6em!important;background:var(--butter);padding:30px clamp(20px,3vw,32px) 24px;transform:rotate(-.6deg);box-shadow:0 14px 20px -12px rgba(28,54,92,.45)}
-.wp-summary::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:20px;margin-left:-42px;background:rgba(255,255,255,.65);box-shadow:0 1px 2px rgba(28,54,92,.15)}
-.wp-summary .hand{font-size:32px;font-weight:700;color:var(--navy);margin-bottom:12px}
+.wp-summary{position:relative;margin-block:1.6em!important;background:var(--butter);padding:30px clamp(20px,3vw,32px) 24px;box-shadow:0 14px 20px -12px rgba(28,54,92,.45)}
+.wp-summary .hand{color:var(--navy);margin-bottom:12px}
 .wp-summary-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
 .wp-summary h3{font-family:var(--sans);font-size:17px;font-weight:700;margin:0 0 8px}
 .wp-summary ul{list-style:none;padding:0;font-size:17px;line-height:1.5}
@@ -116,7 +115,7 @@
 /* sign-off at the end of the letter */
 /* signed at the bottom right, like a letter */
 .wp-signoff{margin-top:2.4em!important;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding-right:clamp(0px,3vw,24px)}
-.wp-signoff .hand{font-size:clamp(36px,4vw,44px);color:var(--navy);transform:rotate(-4deg)}
+.wp-signoff .hand{font-size:clamp(36px,4vw,44px);color:var(--navy);}
 .wp-signoff img{width:36px;height:36px;flex:none;margin-top:-14px}
 
 /* ---------- after the letter ---------- */
@@ -131,7 +130,7 @@
 .wp-author .btn-row{margin-top:18px}
 
 /* subscribe: the airmail panel from the Resources page */
-.wp-sub.waypoint{transform:rotate(-.4deg);align-items:center}
+.wp-sub.waypoint{align-items:center}
 .wp-sub .wp-sub-head{display:flex;gap:18px;align-items:center}
 .wp-sub .wp-sub-head img{width:104px;height:104px;margin:0;flex:none}
 .wp-sub h2{font-size:clamp(26px,3vw,34px)}
@@ -145,7 +144,7 @@
 .wp-pn{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 .wp-card{position:relative;display:flex;flex-direction:column;gap:8px;min-height:170px;padding:22px 24px 22px;background:#fff;border:1.5px solid var(--navy);border-radius:6px;text-decoration:none;color:var(--ink);box-shadow:6px 6px 0 var(--sh,var(--sky));transition:transform .15s,box-shadow .15s}
 .wp-card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--sh,var(--sky));color:var(--ink)}
-.wp-card .hand{font-size:24px}
+
 .wp-card h3{font-size:21px;padding-right:56px}
 .wp-card .date{margin-top:auto;font-size:14px;font-weight:700;color:var(--ink-2)}
 .wp-card .wp-dot{position:absolute;top:16px;right:16px;width:40px;height:40px}
@@ -191,14 +190,13 @@
 .wpi-mast .wp-mast-text{padding-right:0}
 .wpi-title{display:flex;align-items:center;gap:clamp(16px,2.4vw,26px)}
 .wpi-title .wp-logo{width:clamp(100px,11vw,136px)}
-.wpi-mast h1{font-size:clamp(40px,5.6vw,64px)}
+.wpi-mast h1{font-size:clamp(36px,4.4vw,56px)}
 .wpi-mast .lead{margin-top:18px}
 .wpi-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:16px;color:var(--ink-2)}
 .wpi-facts span{display:flex;align-items:center;gap:8px}
 .wpi-facts i{width:10px;height:10px;border-radius:50%;background:var(--gold);display:block}
-.wpi-signup{background:var(--butter);padding:30px clamp(20px,3vw,30px) 24px;transform:rotate(1.2deg);box-shadow:0 14px 20px -12px rgba(28,54,92,.45);position:relative}
-.wpi-signup::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:20px;margin-left:-42px;background:rgba(255,255,255,.65);box-shadow:0 1px 2px rgba(28,54,92,.15)}
-.wpi-signup .hand{font-size:30px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.wpi-signup{background:var(--butter);padding:30px clamp(20px,3vw,30px) 24px;box-shadow:0 14px 20px -12px rgba(28,54,92,.45);position:relative}
+.wpi-signup .hand{color:var(--navy);margin-bottom:6px}
 .wpi-signup p{font-size:16.5px}
 .wpi-signup .wp-form{margin-top:14px}
 .wpi-signup .wp-form label{position:absolute;left:-9999px}
@@ -212,14 +210,18 @@
 .wpi-latest .wp-dek{margin-top:12px}
 .wpi-latest .btn-row{margin-top:22px}
 
-/* topic filter: sticker tabs like the main menu */
-.wpi-bar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 28px;margin-top:clamp(48px,6vw,72px);border-bottom:1.5px solid var(--navy)}
-.wpi-bar h2{font-size:clamp(28px,3.2vw,36px);padding-bottom:14px}
-.wpi-filters{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end}
-.wpi-filters button{font:inherit;font-weight:700;font-size:15px;line-height:1.2;color:var(--navy);background:var(--tab,#fff);border:1.5px solid var(--navy);border-bottom:0;border-radius:10px 10px 0 0;padding:9px 14px 10px;cursor:pointer;min-height:44px}
-.wpi-filters button:hover{filter:brightness(.96)}
-.wpi-filters button[aria-pressed=true]{padding-top:13px;margin-bottom:-1.5px;position:relative;z-index:1;box-shadow:inset 0 3px 0 var(--gold)}
-.wpi-filters small{font-weight:400;color:var(--ink-2);margin-left:4px}
+/* topic filter: stops along a dashed route, like the Waypoint logo */
+.wpi-bar{margin-top:clamp(48px,6vw,72px)}
+.wpi-bar h2{font-size:clamp(28px,3.2vw,36px)}
+.wpi-filters{display:flex;margin-top:20px;isolation:isolate}
+.wpi-filters button{position:relative;flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:44px;padding:10px 6px 6px;background:none;border:0;font:inherit;font-weight:700;font-size:15px;line-height:1.25;text-align:center;color:var(--ink-2);cursor:pointer}
+.wpi-filters button::before{content:"";position:relative;z-index:1;flex:none;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--navy);box-sizing:border-box;transition:transform .15s,background .15s}
+.wpi-filters button:not(:last-child)::after{content:"";position:absolute;z-index:-1;top:18px;left:50%;width:100%;border-top:2px dashed var(--coral)}
+.wpi-filters button:hover{color:var(--navy)}
+.wpi-filters button:hover::before{background:var(--gold-50)}
+.wpi-filters button[aria-pressed=true]{color:var(--navy)}
+.wpi-filters button[aria-pressed=true]::before{background:var(--gold);transform:scale(1.4)}
+.wpi-filters small{display:block;font-weight:400;font-size:13.5px;color:var(--ink-2)}
 .wpi-showing{margin-top:16px;font-size:16px;color:var(--ink-2)}
 
 /* every issue as a postcard */
@@ -246,10 +248,10 @@
 }
 @media (max-width:600px){
   .wpi-title{align-items:flex-start;flex-direction:column}
-  .wpi-bar{border-bottom:0}
-  .wpi-filters button{border:1.5px solid var(--navy);border-radius:999px;padding:8px 14px;min-height:40px}
-  .wpi-filters button[aria-pressed=true]{margin:0;padding-top:8px;background:var(--navy);color:#fff;box-shadow:none}
-  .wpi-filters button[aria-pressed=true] small{color:#D6E0EA}
+  .wpi-filters{flex-direction:column;margin-top:14px}
+  .wpi-filters button{flex:none;flex-direction:row;align-items:center;gap:14px;padding:8px 0;text-align:left}
+  .wpi-filters button:not(:last-child)::after{top:50%;left:8px;width:0;height:100%;border-top:0;border-left:2px dashed var(--coral)}
+  .wpi-filters small{display:inline;margin-left:4px}
 }
 
 /* opening ornament at the top of the letter: the route meeting a small compass */
@@ -259,7 +261,7 @@
 /* images inside an article */
 .prose figure{margin:1.6em 0}
 .prose figure img{width:100%;border-radius:8px;border:1px solid var(--line)}
-.prose figcaption{margin-top:8px;font-family:var(--hand);font-weight:600;font-size:22px;line-height:1.2;color:var(--ink-2);text-align:center}
+.prose figcaption{margin-top:8px;font-size:15px;line-height:1.4;color:var(--ink-2);text-align:center}
 
 /* subscribe: the beehiiv embed form fills the width of its box */
 .wp-embed{width:100%;min-height:56px}
@@ -285,7 +287,7 @@
 .wp-box{clear:both;margin-block:1.6em!important;background:#fff;border:1.5px solid var(--navy);border-radius:6px;box-shadow:6px 6px 0 var(--sky);padding:clamp(20px,3vw,28px) clamp(20px,3vw,30px)}
 .wp-box>*+*{margin-top:.8em}
 .wp-box-title{font-family:var(--serif);font-weight:700;font-size:clamp(21px,2.2vw,24px);line-height:1.25;color:var(--navy)}
-.wp-box h4{font-family:var(--hand);font-weight:600;font-size:25px;color:var(--coral-ink);margin-top:1em}
+.wp-box h4{font-family:var(--sans);font-weight:700;font-size:14px;line-height:1.3;letter-spacing:.09em;text-transform:uppercase;color:var(--coral-ink);margin-top:1em}
 .wp-box ul{list-style:none;padding:0}
 .wp-box li{position:relative;padding-left:28px}
 .wp-box li+li{margin-top:.5em}
