@@ -60,29 +60,34 @@
   embeds.forEach(function (box) {
     var fb = box.querySelector('.wp-embed-fallback');
     if (!fb) return;
+    // Is the beehiiv form on screen? Look anywhere inside the box, not just direct children,
+    // because the form's iframe can start at 0px and grow after it loads.
     var hasForm = function () {
-      return Array.prototype.some.call(box.children, function (el) {
-        return el.tagName !== 'SCRIPT' && el !== fb && el.getBoundingClientRect().height > 20;
+      return Array.prototype.some.call(box.querySelectorAll('iframe, form, div'), function (el) {
+        return !fb.contains(el) && el.getBoundingClientRect().height > 20;
       });
     };
+    // Only one sign-up should ever show: the form if it's there, otherwise the button.
+    var update = function () { fb.hidden = hasForm(); };
     var check = function () {
       if (box.classList.contains('is-blocked')) { fb.hidden = false; return; }
-      if (!hasForm()) fb.hidden = false;
+      update();
     };
-    // Already subscribed? beehiiv leaves a cookie and skips the form. Show the button right away.
+    // Already subscribed? beehiiv may skip the form. Check sooner, but still let the form win if it shows.
     var script = box.querySelector('script[data-beehiiv-form]');
     if (/(^|;\s*)bhv_[^=;]+_subscribed=/.test(document.cookie) ||
         (script && script.hasAttribute('data-bhv-suppressed'))) {
-      fb.hidden = false;
+      setTimeout(check, 1500);
     }
-    box.addEventListener('beehiiv:form-suppressed', function () { fb.hidden = false; });
+    box.addEventListener('beehiiv:form-suppressed', function () { setTimeout(check, 300); });
     setTimeout(check, 6000);
-    // if the form shows up late, put it back
+    setTimeout(check, 12000);
+    // If the form shows up or grows late, hide the button again.
+    var later = function () { if (!fb.hidden && hasForm()) fb.hidden = true; };
     if ('MutationObserver' in window) {
-      new MutationObserver(function () {
-        if (hasForm()) fb.hidden = true;
-      }).observe(box, { childList: true, subtree: true });
+      new MutationObserver(later).observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'height', 'class'] });
     }
+    if ('ResizeObserver' in window) { new ResizeObserver(later).observe(box); }
   });
 
   // ---------- copy link ----------
