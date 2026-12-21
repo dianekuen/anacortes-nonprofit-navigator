@@ -28,7 +28,7 @@
 
 /* postmark (the issue date), top right of the envelope */
 .wp-post{position:absolute;top:clamp(22px,3vw,34px);right:clamp(20px,3vw,40px);width:190px;height:150px;pointer-events:none}
-.wp-postmark{position:absolute;left:0;top:6px;width:132px;height:132px;opacity:.85}
+.wp-postmark{position:absolute;left:0;top:6px;width:132px;height:132px;transform:rotate(-12deg);opacity:.85}
 
 /* The Waypoint logo: a gold-framed badge (only the postmark gets the mail look) */
 .wp-logo{display:block;flex:none;background:#F7F7F4;border:1.5px solid var(--gold);border-radius:14px;padding:4px;box-shadow:0 4px 12px rgba(28,54,92,.1)}

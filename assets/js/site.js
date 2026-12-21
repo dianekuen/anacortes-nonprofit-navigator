@@ -44,16 +44,14 @@
 
   // Home page checklist: each checked item shows how I can help (selections stay on the page)
   var boxes = Array.prototype.slice.call(document.querySelectorAll('.todo input'));
-  var answer = document.getElementById('todo-answer');
-  if (boxes.length && answer) {
-    var empty = answer.innerHTML;
+  if (boxes.length) {
     var tips = {
-      assess: ['I\u2019ll look at how everything fits together and give you a plan your board can act on.', 'services.html#assess', 'Find out what to fix first'],
-      software: ['I\u2019ll compare the options in plain language, so you choose one that fits your team and budget.', 'services.html#software', 'Choose software that fits'],
-      accounts: ['I\u2019ll help put access back in your organization\u2019s hands and make sure someone can step in.', 'services.html#systems', 'Get control of our accounts'],
-      board: ['I\u2019ll clean up the records behind your reports and build one you can run again next month.', 'services.html#data', 'Get reports you can trust'],
-      gifts: ['I\u2019ll trace how gifts reach your database, so every one is recorded and thanked on time.', 'services.html#fundraising', 'Record every gift'],
-      web: ['I\u2019ll help your team post the next event themselves.', 'services.html#web', 'Make our site easier to update']
+      assess: ['I\u2019ll find the root cause and give you a clear plan.', 'services.html#assess', 'Find out what to fix first'],
+      software: ['I\u2019ll help you pick what fits your team and budget.', 'services.html#software', 'Choose software that fits'],
+      accounts: ['I\u2019ll put access back in your organization\u2019s hands.', 'services.html#systems', 'Get control of your accounts'],
+      board: ['I\u2019ll clean up the records so your reports add up.', 'services.html#data', 'Get reports you can trust'],
+      gifts: ['I\u2019ll build gift records you can trust, so every donor is credited and every report holds up.', 'services.html#fundraising', 'Get your gift records right'],
+      web: ['I\u2019ll help your team take charge of your own site.', 'services.html#web', 'Make your site easier to update']
     };
     var esc = function (t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
     var link = function (href, text) { return '<a class="link-arrow" href="' + href + '">' + esc(text) + '</a>'; };
@@ -70,12 +68,6 @@
         var t = tips[b.value];
         b.tip.innerHTML = b.checked && t ? '<p>' + esc(t[0]) + '</p>' + link(t[1], t[2]) : '';
       });
-      var n = boxes.filter(function (b) { return b.checked; }).length;
-      // three or more: suggest starting with the free assessment, on its own at the bottom
-      answer.innerHTML = n >= 3
-        ? '<div class="todo-cta"><p><strong>A few of these may have the same cause. Let\u2019s figure out what to tackle first.</strong></p>' +
-          '<a class="btn btn-primary" href="https://calendar.app.google/pLgEQzZCpTb8WZA29">Book a free assessment</a></div>'
-        : empty;
     };
     boxes.forEach(function (b) { b.addEventListener('change', render); });
   }

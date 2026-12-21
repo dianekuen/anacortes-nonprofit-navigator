@@ -1,7 +1,7 @@
 // Operations health check. Answers stay in the browser; nothing is saved or sent.
 (function () {
   var areas = [
-    { name: 'Access and security', step: 'List every critical account and who can get in. Add a second admin to each, and turn on two-step verification for email first.' },
+    { name: 'Access and security', step: 'List every critical account and who can get in. Add a second admin to each, and turn on multi-factor authentication (MFA) for email first.' },
     { name: 'Data and reporting', step: 'Pick one home for donor and contact data and start merging the spreadsheets into it. Then build one standard report you can run in minutes.' },
     { name: 'Files and processes', step: 'Move shared files out of personal accounts into shared drives, and write down your two most important processes.' },
     { name: 'Website', step: 'Make sure at least two people can update the site, and test your donate button on a phone this week.' }
@@ -9,7 +9,7 @@
   var tips = [
     'Add a second admin to your email, website and donor database. Bank access is different: follow your financial controls, with signers set by the board.',
     'Set up a password manager with a shared vault for organization logins, and move shared passwords into it.',
-    'Turn on two-step verification for email first, then the website and donor database.',
+    'Turn on multi-factor authentication (MFA) for email first, then the website and donor database.',
     'Write a one-page checklist of every account to close or change when someone leaves.',
     'Pick one home for donor and contact data, and start merging the spreadsheets into it.',
     'Build one standard donor report you can run in minutes, and save it so anyone can rerun it.',
