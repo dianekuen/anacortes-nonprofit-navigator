@@ -114,7 +114,7 @@
       text.innerHTML = '<span class="svc-label"></span><span class="svc-name"></span><span class="svc-teaser"></span>';
       text.querySelector('.svc-label').textContent = card.getAttribute('data-label') || '';
       text.querySelector('.svc-name').textContent = title.textContent;
-      text.querySelector('.svc-teaser').textContent = lead ? lead.textContent : '';
+      text.querySelector('.svc-teaser').textContent = card.getAttribute('data-teaser') || (lead ? lead.textContent : '');
       btn.appendChild(text);
       var plus = document.createElement('span');
       plus.className = 'svc-plus';

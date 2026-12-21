@@ -42,7 +42,7 @@
 </header>
 <main id="main">
 
-<section class="page-intro">
+<section class="page-intro hc-intro">
   <div class="container container--narrow">
     <span class="eyebrow">Two minutes, ten questions</span>
     <h1>Operations health check</h1>
@@ -54,12 +54,12 @@
   <div class="container container--narrow">
     <div class="hc-progress">
       <div class="hc-route" aria-hidden="true">
-        <svg viewBox="0 0 760 56">
-          <defs><clipPath id="hc-clip"><rect id="hc-clip-rect" x="0" y="0" width="0" height="56"/></clipPath></defs>
-          <path id="hc-path" d="M14,40 C110,10 200,48 300,28 S500,6 600,30 S700,44 730,26" fill="none" stroke="#C9D2DA" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round"/>
-          <path d="M14,40 C110,10 200,48 300,28 S500,6 600,30 S700,44 730,26" fill="none" stroke="#C65A52" stroke-width="3.5" stroke-dasharray="10 8" stroke-linecap="round" clip-path="url(#hc-clip)"/>
-          <path d="M736,26 V6 l14,5 -14,5" fill="#C65A52" stroke="#1C365C" stroke-width="2" stroke-linejoin="round"/>
-          <circle id="hc-dot" cx="14" cy="40" r="10" fill="#F0AE00" stroke="#1C365C" stroke-width="2.5"/>
+        <svg viewBox="0 0 560 36">
+          <defs><clipPath id="hc-clip"><rect id="hc-clip-rect" x="0" y="0" width="0" height="36"/></clipPath></defs>
+          <path id="hc-path" d="M14,22 C85,6 150,30 225,19 S370,6 440,20 S510,27 534,19" fill="none" stroke="#C9D2DA" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round"/>
+          <path d="M14,22 C85,6 150,30 225,19 S370,6 440,20 S510,27 534,19" fill="none" stroke="#C65A52" stroke-width="3.5" stroke-dasharray="10 8" stroke-linecap="round" clip-path="url(#hc-clip)"/>
+          <path d="M540,22 V3 l14,5 -14,5" fill="#C65A52" stroke="#1C365C" stroke-width="2" stroke-linejoin="round"/>
+          <circle id="hc-dot" cx="14" cy="22" r="10" fill="#F0AE00" stroke="#1C365C" stroke-width="2.5"/>
         </svg>
       </div>
       <p class="hc-count" id="hc-count">0 of 10 answered</p>
@@ -160,20 +160,45 @@
           </div>
         </div>
         <div class="hc-steps-note">
-          <p class="hand">start here</p>
-          <h3>Your top three next steps</h3>
+          <p class="hand" id="hc-steps-label">start here</p>
+          <h3 id="hc-steps-title">Your top three next steps</h3>
           <ol id="hc-steps" style="margin-top:14px;padding-left:24px;display:grid;gap:12px"><li></li><li></li><li></li></ol>
           <p id="hc-read" style="margin-top:14px" hidden>Read more in The Waypoint: <a id="hc-read-link" href="waypoint/"></a></p>
           <p class="small muted" style="margin-top:14px">A quick self-check, not a formal security audit.</p>
         </div>
         <div class="btn-row" style="margin-top:0">
-          <a class="btn btn-primary" href="https://calendar.app.google/pLgEQzZCpTb8WZA29">Book a free assessment</a>
-          <a class="link-arrow" href="board.html">Share the case with your board</a>
+          <button id="hc-print-btn" class="btn btn-navy" type="button">Print or save as PDF</button>
           <button id="hc-reset" class="btn btn-outline" type="button">Start over</button>
+          <a class="link-arrow" href="board.html">Share the case with your board</a>
         </div>
       </div>
     </div>
   </div>
+</section>
+<!-- printed results: hidden on screen, filled in by health-check.js, shown only when someone prints or saves as PDF -->
+<section class="hc-print" id="hc-print" aria-hidden="true">
+  <div class="hc-print-top"><img src="assets/logo/logo-wordmark.svg" alt="Anacortes Nonprofit Navigator" width="224" height="35"><p><strong>Health check results</strong><span id="hcp-date"></span></p></div>
+  <h1>Operations health check</h1>
+  <div class="hc-print-score">
+    <div class="hc-stamp"><strong id="hcp-score"></strong><span>healthy</span></div>
+    <div><h2 id="hcp-band"></h2><p id="hcp-bandtext"></p></div>
+  </div>
+  <h2>Scores by area</h2>
+  <div class="hc-print-areas">
+      <div class="hc-area"><span>Access and security</span><span class="track" aria-hidden="true"><span class="hc-fill" style="background:var(--navy)"></span></span><span class="hc-pct" style="font-weight:700">0%</span></div>
+      <div class="hc-area"><span>Data and reporting</span><span class="track" aria-hidden="true"><span class="hc-fill" style="background:var(--coral-ink)"></span></span><span class="hc-pct" style="font-weight:700">0%</span></div>
+      <div class="hc-area"><span>Files and processes</span><span class="track" aria-hidden="true"><span class="hc-fill" style="background:var(--steel-ink)"></span></span><span class="hc-pct" style="font-weight:700">0%</span></div>
+      <div class="hc-area"><span>Website</span><span class="track" aria-hidden="true"><span class="hc-fill" style="background:var(--gold)"></span></span><span class="hc-pct" style="font-weight:700">0%</span></div>
+  </div>
+  <h2 id="hcp-steps-title"></h2>
+  <ol id="hcp-steps"></ol>
+  <h2>Questions for your next leadership meeting</h2>
+  <ul class="hc-print-qs" id="hcp-qs"></ul>
+  <div class="hc-print-foot">
+    <p><strong>Diane Peterson</strong>, Anacortes Nonprofit Navigator<br>diane@anacortesnonprofitnavigator.com<br>anacortesnonprofitnavigator.com</p>
+    <div class="hc-print-qr"><img src="assets/qr-book.svg" alt="QR code to book a free assessment" width="76" height="76"><span>Scan to book a<br>free assessment</span></div>
+  </div>
+  <p class="hc-print-note">A quick self-check based on your own answers, not a formal security audit.</p>
 </section>
 </main>
 <section class="container noprint" aria-label="Get in touch">
@@ -181,7 +206,7 @@
     <svg class="art" viewBox="0 0 400 110" aria-hidden="true"><path d="M6,86 C60,46 118,16 168,32 C200,42 210,76 188,90 C164,104 138,86 148,64 C158,42 198,36 236,56 C278,78 318,94 358,66" fill="none" stroke="#C65A52" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round"/><circle cx="380" cy="56" r="11" fill="#F0AE00"/></svg>
     <div>
       <h2>Ready to talk about your results?</h2>
-      <p>Bring your score to a free assessment of up to 90 minutes. We'll pick the one or two gaps worth fixing first, and you'll leave with clear next steps, whether or not we work together.</p>
+      <p id="hc-cta-text">Bring your score to a free assessment of up to 90 minutes. We'll pick the one or two gaps worth fixing first, and you'll leave with clear next steps, whether or not we work together.</p>
     </div>
     <div class="btn-row">
       <a class="btn btn-primary" href="https://calendar.app.google/pLgEQzZCpTb8WZA29">Book a free assessment</a>
