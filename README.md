@@ -7,6 +7,7 @@ A plain static site: HTML pages, one stylesheet, two small scripts and images. N
 - `services.html`: seven services as cards that open one at a time (deep dive and roadmap, choosing software, systems and security, data and reporting, fundraising operations, websites, keep it running), each with a general example
 - `pricing.html`: typical project estimates (receipts), how the fee is built (looseleaf rate sheet) and FAQ
 - `resources.html`: nonprofit discounts, The Waypoint, health check and board one-pager, quick wins
+- `free-nonprofit-tools.html`: 24 free and discounted tools by job. Update the "Last checked" date whenever you recheck the offers
 - `about.html`: Meet Diane: path and timeline, rooted locally, how I work
 - `board.html`: making the case to your board (print button and QR code)
 - `health-check.html`: operations health check in four sections, with a report card (answers stay in the visitor's browser)
